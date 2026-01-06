@@ -252,8 +252,6 @@ from the base directory of the repository.
 
 ```
 source config.env
-
-cd scripts
 bash download-data.sh 
 Rscript download-pan-cancer-clinical.r $datadir $resultsdir
 ```
