@@ -252,21 +252,20 @@ from the base directory of the repository.
 
 ```
 source config.env
-bash scripts/download-data.sh 
-Rscript scripts/download-pan-cancer-clinical.r $datadir $resultsdir
+
+cd scripts
+bash download-data.sh 
+Rscript download-pan-cancer-clinical.r $datadir $resultsdir
 ```
 
-You may wish to have a script that runs all the scripts as intended. e.g. create a script called `run-all.sh` in the `scripts` folder containing the lines of code above.
-
-
-
+You may wish to have a script that runs all the scripts as intended. e.g. create a script called `run-all.sh` in the root folder containing the lines of code above.
 
 *Once the downloads have fully completed without error, commit all changes.*
 
 ```
 git add scripts/download-data.sh
 git add scripts/download-pan-cancer-clinical.r
-git add scripts/run-all.sh
+git add run-all.sh
 git commit -m "modify scripts to use config.env"
 ```
 
