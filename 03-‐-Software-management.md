@@ -39,6 +39,7 @@ Now when users run `Rscript install.r` it will:
 - Set the URL from which to obtain the CRAN packages (posit package manager snapshots from the date 2025-12-07 for Linux machines in this case)
 - Install packages as they were built on that day
 - Also install from github the `meffonym` package. Note that the version is controlled by using the `@` symbol - specify a github tag or commit hash.
+- Note that this is also really fast because it doesn't have to compile any of the CRAN packages
 
 Using this approach to install packages is reproducible, but it is not isolated to the project. i.e. if you run this script it will install it for the user, meaning you'll be stuck with the same package versions across different projects that use that package. To handle this, we will use Conda/Mamba to create an isolated environment for software installations.
 
