@@ -125,12 +125,15 @@ Commit and push your changes!
 
 ## Installing the R package in our project
 
-Now we can update our `install.r` script to install our new package. Navigate back to the **project** window and add this line to the `install.r` script:
+Now we can update our `install.r` script to install our new package. Navigate back to the **project** window and 
 
-```
-remotes::install_github("mrcieu/rhds.rpackage@e31fe7e")
-```
+1. Run `remotes::install_github("mrcieu/rhds.rpackage@e31fe7e")` in R
+2. Add this line to the `install.r` script
 
-Though note that your username and hash will be different
+Though note that your username and hash will be different.
+
+Now we can update our project to use our new package `rhds.rpackage` and delete the function definitions from the project.
+
+Commit and push changes!
 
 
