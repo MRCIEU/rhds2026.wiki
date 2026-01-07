@@ -1,0 +1,136 @@
+Goal: https://github.com/MRCIEU/rhds2026/tree/t6 and https://github.com/MRCIEU/rhds-rpackage
+
+In this session we will 
+
+- take the functions defined in the pipeline so far
+- put them into a separate R package
+- use that R package in our project
+
+**Note that this is just for illustration, and the functions that we're putting into an R package don't really deserve a package of their own! Ideally you would design an R package to have a set of re-usable functions that fill a gap and serve an important purpose.**
+
+## Initialise the R package
+
+1. Install the R/devtools package. Use posit package manager to make this go faster...
+
+```r
+options(repos = c(CRAN = sprintf("https://packagemanager.posit.co/cran/2025-12-07/bin/linux/noble-%s/%s", R.version["arch"], substr(getRversion(), 1, 3)), bristol = "https://www.stats.bris.ac.uk/R/"))
+
+install.packages("devtools")
+```
+
+Create a new package :
+
+```r
+library(devtools)
+create("~/repo/rhds.rpackage")
+```
+
+Now we're going to open up a new VSCode window for that newly created folder. In Terminal:
+
+```
+code ~/repo/rhds.rpackage
+```
+
+This should open up a new window with the skeleton of the R package setup. 
+
+## Create a new repository for your R package
+
+1. Go to GitHub, create an empty repository called `rhds.rpackage` or something similar. Make sure it is **public**.
+2. Follow the instructions to add all the existing files in your new R package to this repository e.g.
+
+```
+git init
+git add DESCRIPTION NAMESPACE
+git commit -m "first commit"
+git branch -M main
+git remote add origin git@github.com:<USERNAME>/rhds.rpackage.git
+git push -u origin main
+```
+
+## Identify the functions in the pipeline so far
+
+We have two VS Code windows open - one for your project, and one for your R package. We want to copy the functions in the project over to the R package, then install the R package in the project environment, and use the functions from there.
+
+1. Use the Search function to find `<- function(` in the **project** window
+2. Copy them into a new file in your **package** window, e.g. create a file called `R/functions.r`
+3. Check that there are no errors and that the functions are available. In R (in the **package** window):
+
+```r
+library(devtools)
+load_all()
+extract.participant
+```
+
+It should identify that the function is available.
+
+## Write documentation and validate the R package
+
+Documentation for R packages is generated automatically, you provide documentation in a specific format called `Roxygen2` format, like this:
+
+```r
+#' Extract participant ID from TCGA barcode
+#' @param id TCGA barcode
+#' @return participant ID
+#' @export
+extract.participant <- function(id) {
+  sub("TCGA-[^-]+-([^-]+)-.*", "\\1", id)
+}
+```
+
+- The first line is the name of the function
+- The `@param` line describes the arguments passed to the function
+- The `@return` line says what is being returned
+- The `@export` line says that if a user loads this package, the function will be available in the namespace.
+
+Do this for all the functions you've included. Now we can generate the documentation automatically in R using:
+
+```
+devtools::document()
+```
+
+Notice that it creates a new folder called `man/` that has a file for each function - this means you can now get help for the functions using
+
+```r
+?extract.particpant
+```
+
+We can check that the R package adheres to strict R standards by running
+
+```r
+devtools::check()
+```
+
+It will give you a list of things to resolve, e.g. creating a license, and including the `utils` package.
+
+Run
+
+```r
+use_mit_license()
+```
+
+This creates LICENSE files for the package.
+
+Add a line to `DESCRIPTION` file under the `Description` line:
+
+```
+Import:
+  utils
+```
+
+And now replace `untar` with `utils::untar` in the `R/functions.r` file.
+
+Now we can run `check()` again - hopefully you have no errors, warnings or notes remaining.
+
+Commit and push your changes!
+
+## Installing the R package in our project
+
+Now we can update our `install.r` script to install our new package. Navigate back to the **project** window and add this line to the `install.r` script:
+
+```
+remotes::install_github("mrcieu/rhds.rpackage@e31fe7e")
+```
+
+Though note that your username and hash will be different
+
+
