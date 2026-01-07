@@ -115,7 +115,7 @@ Rscript install.r
 ### Save the conda environment so that it can be regenerated
 
 ```
-mamba env export --from-history > environment.yml
+mamba env export --from-history | grep -v "^prefix: " > environment.yml
 ```
 
 Note that this has no knowledge about the R packages, as they were installed not through conda/mamba. This `environment.yml` file would now be added to your git repository e.g.
