@@ -92,7 +92,7 @@ mamba --version
 ### Create conda environment with R and Bioconductor
 
 ```
-mamba create --name rhds
+mamba env create --name rhds
 mamba activate rhds
 mamba install -c conda-forge r-base=4.5.2
 ```
