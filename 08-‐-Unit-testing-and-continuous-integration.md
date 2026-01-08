@@ -25,3 +25,6 @@ library(devtools)
 use_testthat()
 ```
 
+This creates a new folder called `tests/testthat`, create a new file in there called `test_extract.r`.
+
+We will 
