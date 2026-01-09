@@ -55,4 +55,21 @@ library(devtools)
 test()
 ```
 
+Now whenever you run `check()` it will also run the tests to check that everything is passing.
 
+## Continuous integration
+
+An advantage of hosting your code on GitHub is that the platform has a number of features that allow you to run automatic actions on the GitHub servers whenever something changes in the repository. This is orchestrated through 'GitHub Actions'. For example, a common use case is to get GitHub to check the validity of the R package every time a commit is pushed, and to display whether or not the checks have passed on the repository.
+
+To setup automated package checking:
+
+```r
+use_github_action("check-standard")
+```
+
+This has
+
+- Created a new file called `.github/workflows/R-CMD-check.yaml` - this configures how the tests will be run on GitHub
+- Updated the README.md file to have a badge at the top - this will display whether the R CMD CHECK has passed are not
+
+Add these changes to your repository, commit, and push. Now whenever you push your changes to github it will run `check()` and display whether or not it passes in the `README.md`
