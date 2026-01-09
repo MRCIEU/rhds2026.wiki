@@ -63,7 +63,21 @@ extract.participant
 
 It should identify that the function is available.
 
-## Write documentation and validate the R package
+## Add a README.md
+
+A standard format README file can be created by running the command in R:
+
+```r
+use_readme_md()
+```
+
+This may open the `README.md` file in vim - just type `:wq` to save and exit. Then you can edit it in VS Code.
+
+- Give it a title / description
+- You may wish to change the installation instructions to just say `remotes::install_github("<username>/<package name>")`
+
+
+## Write documentation for the package functions
 
 Documentation for R packages is generated automatically, you provide documentation in a specific format called `Roxygen2` format, like this:
 
@@ -94,7 +108,9 @@ Notice that it creates a new folder called `man/` that has a file for each funct
 ?extract.particpant
 ```
 
-We can check that the R package adheres to strict R standards by running
+### Checking the package
+
+We can check that the R package adheres to strict R standards by running. This is a requirement for any package to be accepted by CRAN, for example.
 
 ```r
 devtools::check()
@@ -134,6 +150,6 @@ Though note that your username and hash will be different.
 
 Now we can update our project to use our new package `rhds.rpackage` and delete the function definitions from the project.
 
-Commit and push changes!
+Add files, commit and push changes!
 
 
