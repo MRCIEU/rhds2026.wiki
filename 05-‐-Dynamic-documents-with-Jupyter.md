@@ -30,7 +30,7 @@ IRkernel::installspec(name = "rhds_r", displayname = "R (rhds)")
 
 For illustration, we'll create a notebook that makes the first figure in `scripts/analysis.r`. 
 
-1. Create a new file called `scripts/analysis.ipynb` and open it in VSCode. You'll notice it opens a window that looks a bit different to a standard script window.
+1. Create a new file called `scripts/initial-analysis.ipynb` and open it in VSCode. You'll notice it opens a window that looks a bit different to a standard script window.
 2. Select a kernel - in the top right click on `Select a kernel -> Select another kernel -> Jupyter kernels -> R (rhds)`
 3. Now you can create a `code` cell and execute R commands.
 
@@ -55,3 +55,13 @@ Add the first few lines in `scripts/analysis.r` up to the point that it creates 
 Add your `scripts/analysis.ipynb` file to your github repo. When you go to your github page and click on that file, notice that it actually shows you the output from the code as well as the code itself. This makes it very easy to share analysis with others. However:
 
 **Be very careful about what you are displaying in a jupyter notebook! You do not wish to display sensitive information by accident that could then be seen publicly on github!**
+
+## Alternative outputs
+
+You can create an html file from the executed notebook, for example add this line to the `run-all.sh` script:
+
+```
+jupyter nbconvert --execute --to html --output-dir $docsdir initial-analysis.ipynb
+```
+
+Alternatively, you can get jupyter to simply run a notebook with e.g. `jupyter execute scripts/initial-analysis.ipynb`
