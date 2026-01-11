@@ -12,7 +12,7 @@ Optional: Migrate the `scripts/clean-clinical.r` file to quarto document `script
 
 ## Creating a new Quarto `.qmd` file
 
-**Working in a VS Code window from within your git repository on BC4:**
+**Working in a VS Code window from within your git repository:**
 
 **1. Open** `scripts/analysis.r` **from the file explorer panel on the left**
 
