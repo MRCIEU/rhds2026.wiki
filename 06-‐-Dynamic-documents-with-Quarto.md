@@ -10,9 +10,20 @@ In this session we will:
 
 Optional: Migrate the `scripts/clean-clinical.r` file to quarto document `scripts/clean-clinical.qmd`
 
-## Creating a new Quarto `.qmd` file
+## Setting up Quarto in VSCode
 
 **Working in a VS Code window from within your git repository:**
+
+1. Install the R extension in VSCode
+2. Install the Quarto extension in VSCode
+3. We need to tell Quarto to look for R within the mamba environment. Create a file called `.vscode/settings.json` in the project root directory, and then add the following lines:
+   ```
+   {
+     "r.rpath.linux": "/users/home/ghemani/miniforge3/envs/rhds/lib/R/bin/R"
+   }
+   ```
+
+## Create a new Quarto document
 
 **1. Open** `scripts/analysis.r` **from the file explorer panel on the left**
 
