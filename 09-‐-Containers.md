@@ -78,6 +78,8 @@ apptainer run \
     quarto render scripts/analysis.qmd
 ```
 
+Alternatively, you could update the `run-all.sh` script to run everything within the container.
+
 What is this doing:
 
 - We're telling apptainer to run the quarto script using the software within the `rhds-tcga-r.sif` image
