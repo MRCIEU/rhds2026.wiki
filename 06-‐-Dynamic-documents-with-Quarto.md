@@ -19,9 +19,11 @@ Optional: Migrate the `scripts/clean-clinical.r` file to quarto document `script
 3. We need to tell Quarto to look for R within the mamba environment. Create a file called `.vscode/settings.json` in the project root directory, and then add the following lines:
    ```
    {
-     "r.rpath.linux": "/users/home/ghemani/miniforge3/envs/rhds/lib/R/bin/R"
+     "r.rpath.linux": "/users/home/<username>/miniforge3/envs/rhds/lib/R/bin/R"
    }
    ```
+
+Note - update the `<username>` appropriately in the line above
 
 ## Create a new Quarto document
 
