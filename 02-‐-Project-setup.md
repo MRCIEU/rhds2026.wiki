@@ -256,6 +256,7 @@ An alternative way to get R to read the config variables is to read that `config
 library(here)
 readRenviron(here("config.env"))
 datadir <- Sys.getenv("datadir")
+resultsdir <- Sys.getenv("resultsdir")
 ```
 
 > The use of the 'here' package is not essential. 
@@ -264,6 +265,7 @@ datadir <- Sys.getenv("datadir")
 ```
 readRenviron("config.env")
 datadir <- Sys.getenv("datadir")
+resultsdir <- Sys.getenv("resultsdir")
 ```
 
 > We have chosen to use 'here' because it simplifies
