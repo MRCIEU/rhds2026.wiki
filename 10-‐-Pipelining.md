@@ -29,17 +29,53 @@ Update your environment file:
 mamba env export --from-history | grep -v "^prefix:" > environment.yml
 ```
 
+You should see that Snakemake is available with version 9.14.5 or greater:
 
-
+```
+snakemake --version
+```
 
 ## Create a `Snakefile`
 
 Add a `Snakefile` to the base directory of the repository that will
 run all analysis steps as described in the lecture. 
 
-You may choose to put all the rules in a single Snakefile 
-and split up the rules into seperate files that are 
-included in the Snakefile.
+Here's what it would look like to create a rule for just the `download-data.sh` step:
+
+```snakemake
+from dotenv import dotenv_values
+
+myconfig = dotenv_values("config.env")
+
+datadir = myconfig["datadir"]
+resultsdir = myconfig["resultsdir"]
+docsdir = myconfig["docsdir"]
+
+onstart:
+    print("running analysis pipeline")
+    print(myconfig)
+
+rule all:
+    input:
+        f"{resultsdir}/md5sums.txt"
+
+rule download_data:
+    "Download the omic data"
+    input:
+        "scripts/files.csv"
+    output:
+        f"{resultsdir}/md5sums.txt"
+    container:
+        "rhds-tcga-r.sif"
+    log:
+        f"{resultsdir}/logs/download-data.log"
+    shell:
+        """
+        cd scripts
+        bash download-data.sh {datadir} {resultsdir} > {log}
+        """
+```
+
 
 ## Specify the container image for each rule
 
@@ -49,17 +85,6 @@ along with the name of the `.sif` image file.
 
 You can use the same image file as in the previous session on containers.
 
-Alternatively, it can be recreated:
-
-```
-apptainer build rhds-tcga-r.sif rhds-tcga-r.def
-```
-
-Alternatively, it can also be downloaded:
-
-```
-wget https://zenodo.org/records/15017363/files/rhds-tcga-r.sif?download=1 -O rhds-tcga-r.sif
-```
 
 ## Run snakemake with apptainer
 
