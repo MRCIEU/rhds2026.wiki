@@ -1,4 +1,4 @@
-Goal: https://github.com/MRCIEU/rhds2026/tree/t6 and https://github.com/MRCIEU/rhds.rpackage
+Goal: https://github.com/MRCIEU/rhds2026/tree/t7 and https://github.com/MRCIEU/rhds.rpackage
 
 In this session we will 
 
