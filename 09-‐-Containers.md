@@ -1,0 +1,95 @@
+Goal: https://github.com/MRCIEU/rhds2026/tree/t9
+
+In this session, we will:
+
+1. Define a container image for running scripts
+2. Create the container image according the definition
+3. Provide instructions for running scripts within containers
+4. Regenerate outputs by following these instructions
+
+## 1. Define a container image 
+
+Create an image definition file `rhds-tcga-r.def` and add it to your respository, e.g.
+
+```
+Bootstrap: docker
+From: rocker/r-ver:4.5.2
+
+%files
+    install.r
+
+%post    
+    # install curl 
+    apt-get update && \
+    apt-get install -y libcurl4-openssl-dev curl
+
+    # install quarto
+    QUARTO_VERSION=1.6.42
+    QUARTO_URL=https://github.com/quarto-dev/quarto-cli/releases/download/v${QUARTO_VERSION}/quarto-${QUARTO_VERSION}-linux-amd64.deb
+    curl -o quarto-linux-amd64.deb -L ${QUARTO_URL} && \
+        DEBIAN_FRONTEND=noninteractive apt-get install -f -y ./quarto-linux-amd64.deb && \
+        rm quarto-linux-amd64.deb
+
+    # install R packages
+    Rscript install.r
+
+%environment
+    export LC_ALL=C
+
+%runscript
+    echo "Arguments received: $*"
+    exec "$@"
+    
+%help
+    Runs R scripts in the rhds-tcga analysis.
+```
+
+This definition file creates an apptainer image with:
+
+* R v4.5.2 pre-installed (in the original docker image 'rocker/r-ver:4.5.2')
+* the 'runscript' option defined to run user-specified commands (see how it is used below)
+* Install Quarto
+* Install R packages from the `install.r` script
+
+## 2. Create the container image
+
+```
+module load apptainer/1.3.6
+apptainer build rhds-tcga-r.sif rhds-tcga-r.def
+```
+
+If apptainer wasn't already installed, it could have been installed using mamba/conda, e.g. 
+`mamba install conda-forge::apptainer=1.4.4`.
+
+
+## 3. Provide instructions for running scripts within containers
+
+Revise `README.md` to include instructions for running scripts using the container,
+   e.g. run the following to predict proteins within the container.
+
+```
+source config.env
+mkdir -p ${datadir} ${resultsdir} ${docsdir}
+apptainer run \
+    --fakeroot \
+    -B $(pwd) \
+    -B ${datadir} -B ${resultsdir} -B ${docsdir} \
+    rhds-tcga-r.sif \
+    quarto render scripts/analysis.qmd
+```
+
+What is this doing:
+
+- We're telling apptainer to run the quarto script using the software within the `rhds-tcga-r.sif` image
+- It's using the scripts and files outside the container, which we specify with the `-B` flags - telling apptainer which directories to make available for the run command
+- The `--fakeroot` tells apptainer to run as root within the container.
+
+> **Note:** on some systems `--fakeroot` may generate an
+> error. The error message would say something like
+> "FATAL:   --fakeroot used without sandbox image or user namespaces".
+> This can be resolved by omitting the `--fakeroot` option.
+
+## 4. Regenerate outputs by following these instructions
+
+Once outputs have been regenerated successfully, *don't forget to push
+the new file `rhds-tcga-r.def` and `README.md` to GitHub.*
