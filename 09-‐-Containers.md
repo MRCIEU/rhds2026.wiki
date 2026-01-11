@@ -54,7 +54,6 @@ This definition file creates an apptainer image with:
 ## 2. Create the container image
 
 ```
-module load apptainer/1.3.6
 apptainer build rhds-tcga-r.sif rhds-tcga-r.def
 ```
 
