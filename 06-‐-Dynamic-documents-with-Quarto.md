@@ -32,7 +32,7 @@ Note - update the `<username>` appropriately in the line above
 **2. Create a new .qmd document by navigating to the toolbar File > New File > Quarto Document**\
 _You can use the split editor button on the top right to view these two files side by side_
 
-**3. Add some document options to the YAML header, e.g.:**
+**3. Add some document options to the YAML header (also known as YAML frontmatter), e.g.:**
 ```r
 ---
 title: "Analysis of predicted protein levels in tumour samples"
@@ -51,14 +51,10 @@ _Remember a chunk is defined by typing \```{r} [your code here] \```_
 #| label: setup
 #| include: false
 
-library(gtsummary)
-library(gt)
-library(cowplot)
-library(ggrepel)
-library(dplyr)
 library(ggplot2)
+library(ggrepel)
+library(meffonym)
 library(here)
-library(meffonym) 
 
 # Read environment file
 readRenviron(here("config.env"))
@@ -72,7 +68,7 @@ resultsdir <- Sys.getenv("resultsdir")
 
 ```r
 #| label: load data
-#| include: FALSE
+#| include: false
 
 filename <- file.path(resultsdir, "combined-clin-pred-proteins.txt")
 # Load data
@@ -89,23 +85,26 @@ protein.names <- make.names(protein.names)
 - Runs the glm testing for associations between protein levels and progression free interval
 - Plots the figures to visualise the results
 
+Hint: While you are iterating through writing a quarto document you can cache the execution of previous steps by adding this to the yaml frontmatter:
+
+```
+execute:
+  cache: true
+```
+
+You can also make sure that the html file is self contained, meaning that it will include all the libraries and figures within the single html file, allowing you to share that document with others and it rendering correctly, add this to the yaml frontmatter:
+
+```
+format:
+  html:
+    embed-resources: true
+```
+
 **8. Save the file with the name** `analysis.qmd`
 
-**9. Before rendering, we are going to create a** `_quarto.yml` **file that provides some information on how and where we want our output** `.html` **file to be created:**
-- Create a new text file in your scripts directory and copy the following code into it, this will make sure our output `analysis.html` file is saved to a `docs` directory outside of our `scripts` directory, and the `.html` is self contained (i.e. contains all the information needed to render without sourcing information from an accompanying `_files` directory) :
-```
-project:
-  output-dir: ../docs
+**9. Try rendering the document by clicking the "preview" button on the top right of your** `.qmd` **file window**
 
-format: 
-  html:
-    self-contained: true
-```
-- Save this file with the name `_quarto.yml`
-
-**10. Try rendering the document by clicking the "preview" button on the top right of your** `.qmd` **file window**
-
-**11. Try modifying some of the code chunk options to see what happens (you will need to re-render the document to see these changes), e.g.:**
+**10. Try modifying some of the code chunk options to see what happens (you will need to re-render the document to see these changes), e.g.:**
 - add `#| echo: false` to code chunks to hide the code in the output
 - add some headers and markdown text to your document (syntax guidelines: <https://quarto.org/docs/authoring/markdown-basics.html>)
 - add a figure captions to your figure chunks like so:
@@ -115,6 +114,16 @@ format:
 #|  - "Predicted proteins significantly associated with tissue type following multiple testing correction. Bonferroni threshold for significance is indicated by the dashed line."
 #|  - "Volcano plot of model effect estimates. Bonferroni threshold for significance is indicated by the dashed line, points in are scaled by absolute effect size."
 ```
+
+## Rendering the document
+
+You can render the document with
+
+```
+quarto render scripts/analysis.qmd --output-dir $docsdir
+```
+
+This will save the output into the `$docsdir` directory
 
 ## Wrapping up
 Update your `README.txt` to reflect the changes you have made to the repo.
@@ -129,11 +138,14 @@ Once you have rendered your .qmd document (which will be automatically saved), r
 
 ## OPTIONAL: Adding HTML features to your analysis document
 
-Try creating a chunk like this underneath the ```#| label: load data``` chunk in `analysis.qmd` to get a summary table of the dataset using the `gt_summary` package (you will need to add `library(gtsummary)` and `library(gt)` to the start of your script first):\
+Try creating a chunk like this underneath the ```#| label: load data``` chunk in `analysis.qmd` to get a summary table of the dataset using the `gt_summary` package (you will need to add `library(gtsummary)` and `library(gt)` to the start of your script first, and adding to the `install.r` script):\
 _`gt_summary` produces beautifully formatted and customisable html tables of summary statistics from raw R data frames_
 
 ```r
 #| label: tbl-summary
+
+library(gt)
+library(gtsummary)
 
 # Summary table
 t1 <- tbl_summary(select(data, 
