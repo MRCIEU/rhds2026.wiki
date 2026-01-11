@@ -76,15 +76,26 @@ rule download_data:
         """
 ```
 
+- The start of the script specifies how Snakemake gets the environment variables - this is using basic python code
+- The `all` rule has one input - the `md5sums.txt` file. This means the Snakemake pipeline will be satisfied once that file has been created.
+- The `download_data` rule takes the `files.csv` file as an input and expects to produce the `md5sums.txt` file and a log file.
+- We've specified which container to use, though see later for how to ensure that parameter is used.
 
-## Specify the container image for each rule
+You could perform a dry-run to see what it would do:
 
-For each rule to be executed in a container,
-add a `container:` attribute to the rule
-along with the name of the `.sif` image file.
+```
+snakemake -n
+```
 
-You can use the same image file as in the previous session on containers.
+It should say that it will run two rules - the `download_data` and `all` rules.
 
+Now try running it:
+
+```
+snakemake -c1
+```
+
+This will run it with a single core. 
 
 ## Run snakemake with apptainer
 
@@ -93,42 +104,22 @@ source config.env
 mkdir -p ${docsdir} ${resultsdir} ${datadir}
 snakemake \
     --use-apptainer \
-    --apptainer-args "--fakeroot -B ${datadir} -B ${resultsdir} -B ${docsdir} -B $(pwd)"
+    --apptainer-args "--fakeroot -B ${datadir} -B ${resultsdir} -B ${docsdir} -B $(pwd)" \
+    -c1
 ```
 
-## Run snakemake with apptainer *using a script*
-
-Running snakemake could be simplified by moving some of the command-line
-information to `config.env`
-and creating a `run-pipeline.sh` script, i.e.
-
-Add the following to `config.env`.
+This will do the same thing again, but this time notice that in the stdout it will have a line:
 
 ```
-snakemake_args=(--use-apptainer --apptainer-args "--fakeroot -B ${datadir} -B ${resultsdir} -B ${docsdir} -B $(pwd)")
+Activating singularity image rhds-tcga-r.sif
 ```
 
-## Create `run-pipeline.sh`
+So it's actually running this within our container now.
 
-```
-#!/bin/bash
+## Update the README.md and the Snakemake files
 
-source config.env
+- Add instructions for installing and running the pipeline to the `readme.md` file.
+- Update the Snakefile to have a different rule for each step of the pipeline. The main `input` into the `all` rule will be the `$docsdir/analysis.html` file.
 
-mkdir -p ${datadir} ${resultsdir} ${docsdir}
+Add your Snakefile and README.md changes to github.
 
-set -x ## print all commands as they are executed
-snakemake "${snakemake_args[@]}"
-set +x
-```
-
-## Run snakemake using `run-pipeline.sh`
-
-```
-bash run-pipeline.sh 
-```
-
-## Provide instructions for pipeline users
-
-Add instructions for installing and
-running the pipeline to the `readme.md` file.
