@@ -52,7 +52,7 @@ Add the first few lines in `scripts/analysis.r` up to the point that it creates 
 
 ## Push to github
 
-Add your `scripts/analysis.ipynb` file to your github repo. When you go to your github page and click on that file, notice that it actually shows you the output from the code as well as the code itself. This makes it very easy to share analysis with others. However:
+Add your `scripts/initial-analysis.ipynb` file to your github repo. When you go to your github page and click on that file, notice that it actually shows you the output from the code as well as the code itself. This makes it very easy to share analysis with others. However:
 
 **Be very careful about what you are displaying in a jupyter notebook! You do not wish to display sensitive information by accident that could then be seen publicly on github!**
 
