@@ -275,8 +275,8 @@ datadir <- Sys.getenv("datadir")
 > will always complete that directory relative to the 
 > repository base directory, e.g. 
 > if the base directory of your repository is
-> "`~/repos/rhds/`", then
-> `here("config.env")` returns "`~/repos/rhds/config.env`"
+> "`~/repo/rhds/`", then
+> `here("config.env")` returns "`~/repo/rhds/config.env`"
 > and `here("scripts/download-pan-cancer-clincal.r")`
 > returns "`~/repos/rhds/scripts/download-pan-cancer-clincal.r`". 
 > 
