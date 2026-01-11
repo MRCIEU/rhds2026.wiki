@@ -69,6 +69,5 @@ Create a branch called `linting`, run `styler` on the code below, check that it 
     - Create a new branch for these changes
     - Install the `styler` package
     - Run `styler::style_dir("scripts")`
-    - Run `styler::style_dir("docs")`
     - Check the changes to the files and commit them in the new branch. Push the branch to Github
     - In Github make a Pull request to merge the branch to the `main` branch.
