@@ -2,19 +2,9 @@ Goal: https://github.com/MRCIEU/rhds2026/tree/t10
 
 In this session, we will create a snakemake pipeline.
 
-Although the pipeline could be run without containers,
-to simplify things we will focus on running it within containers.
-
-## Create `config.env`
-
-Ensure that you have `config.env` file in the base directory 
-formatted like this:
-
-```
-datadir="PATH/TO/DATA"
-resultsdir="PATH/TO/RESULTS"
-docsdir="PATH/TO/DOCS"
-```
+- Install required packages
+- Create a Snakefile and get it executing using the mamba environment
+- Execute the Snakemake pipeline using containers
 
 ## Install snakemake and dotenv
 
@@ -97,7 +87,9 @@ snakemake --cores 1
 
 This will run it with a single core. 
 
-## Run snakemake with apptainer
+## Run snakemake using containers
+
+We can specify how snakemake should run the containers by adding arguments for the execution command:
 
 ```
 source config.env
@@ -108,7 +100,7 @@ snakemake \
     --apptainer-args "--fakeroot -B ${datadir} -B ${resultsdir} -B ${docsdir} -B $(pwd)"
 ```
 
-This will do the same thing again, but this time notice that in the stdout it will have a line:
+This will do the same thing as before again, but this time notice that in the stdout it will have a line:
 
 ```
 Activating singularity image rhds-tcga-r.sif
@@ -116,12 +108,14 @@ Activating singularity image rhds-tcga-r.sif
 
 So it's actually running this within our container now.
 
+**To actually see if it runs properly, you will have to delete the existing results in `$resultsdir` in order for snakemake to identify rules that haven't already been resolved!**
+
 ## Update the README.md and the Snakemake files
 
 - Add instructions for installing and running the pipeline to the `readme.md` file.
 - Update the Snakefile to have a different rule for each step of the pipeline. The main `input` into the `all` rule will be the `$docsdir/analysis.html` file.
 
-Add your Snakefile and README.md changes to github.
+Add your `Snakefile` and `README.md` changes to github.
 
 ## (Optional) Organise your rules
 
