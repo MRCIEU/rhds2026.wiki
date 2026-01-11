@@ -19,9 +19,9 @@ From: rocker/r-ver:4.5.2
     install.r
 
 %post    
-    # install curl 
+    # install curl and python
     apt-get update && \
-    apt-get install -y libcurl4-openssl-dev curl
+    apt-get install -y libcurl4-openssl-dev curl python3 python3-pip libzmq3-dev
 
     # install quarto
     QUARTO_VERSION=1.6.42
@@ -30,11 +30,16 @@ From: rocker/r-ver:4.5.2
         DEBIAN_FRONTEND=noninteractive apt-get install -f -y ./quarto-linux-amd64.deb && \
         rm quarto-linux-amd64.deb
 
-    # install R packages
-    Rscript install.r
+    # install jupyter
+    pip3 install --break-system-packages --no-cache-dir jupyter jupyterlab
+
+    # install R packages (including IRkernel) and register kernel
+    mkdir -p /opt/jupyter
+    JUPYTER_DATA_DIR=/opt/jupyter Rscript install.r
 
 %environment
     export LC_ALL=C
+    export JUPYTER_DATA_DIR=/opt/jupyter
 
 %runscript
     echo "Arguments received: $*"
@@ -50,6 +55,8 @@ This definition file creates an apptainer image with:
 * the 'runscript' option defined to run user-specified commands (see how it is used below)
 * Install Quarto
 * Install R packages from the `install.r` script
+* Installs Jupyter lab along with registering the R kernel using the `install.r` script.
+* Note that the `JUPYTER_DATA_DIR` lines are required to ensure that Jupyter looks for the kernel within the container and not in the base system
 
 ## 2. Create the container image
 
@@ -92,5 +99,5 @@ What is this doing:
 
 ## 4. Regenerate outputs by following these instructions
 
-Once outputs have been regenerated successfully, *don't forget to push
-the new file `rhds-tcga-r.def` and `README.md` to GitHub.*
+Once outputs have been regenerated successfully, **don't forget to push
+the new file `rhds-tcga-r.def` and `README.md` to GitHub.**
