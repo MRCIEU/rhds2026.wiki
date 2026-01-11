@@ -67,11 +67,9 @@ apptainer build rhds-tcga-r.sif rhds-tcga-r.def
 If apptainer wasn't already installed, it could have been installed using mamba/conda, e.g. 
 `mamba install conda-forge::apptainer=1.4.4`.
 
+## 4. Try running a command using apptainer
 
-## 3. Provide instructions for running scripts within containers
-
-Revise `README.md` to include instructions for running scripts using the container,
-   e.g. run the following to predict proteins within the container.
+So now you should be able to run the scripts in your directory within the container, using the software installed and isolated within the container. e.g:
 
 ```
 source config.env
@@ -83,6 +81,12 @@ apptainer run \
     rhds-tcga-r.sif \
     quarto render scripts/analysis.qmd
 ```
+
+## 4. Provide instructions for running scripts within containers
+
+Revise `README.md` to include instructions for running scripts using the container,
+   e.g. run the following to predict proteins within the container.
+
 
 Alternatively, you could update the `run-all.sh` script to run everything within the container.
 
@@ -98,6 +102,19 @@ What is this doing:
 > This can be resolved by omitting the `--fakeroot` option.
 
 ## 4. Regenerate outputs by following these instructions
+
+You can update the README.md to give an option for running the scripts using the container e.g.
+
+```
+source config.env
+mkdir -p ${datadir} ${resultsdir} ${docsdir}
+apptainer run \
+    --fakeroot \
+    -B $(pwd) \
+    -B ${datadir} -B ${resultsdir} -B ${docsdir} \
+    rhds-tcga-r.sif \
+    bash run-all.sh
+```
 
 Once outputs have been regenerated successfully, **don't forget to push
 the new file `rhds-tcga-r.def` and `README.md` to GitHub.**
