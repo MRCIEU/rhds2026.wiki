@@ -23,3 +23,34 @@ We also need Jupyter to figure out how to use R instead of python to execute the
 IRkernel::installspec(name = "rhds_r", displayname = "R (rhds)")
 ```
 
+5. Run `Rscript install.r` to make these changes
+
+## Creating a jupyter notebook
+
+For illustration, we'll create a notebook that makes the first figure in `scripts/analysis.r`. 
+
+1. Create a new file called `scripts/analysis.ipynb` and open it in VSCode. You'll notice it opens a window that looks a bit different to a standard script window.
+2. Select a kernel - in the top right click on `Select a kernel -> Select another kernel -> Jupyter kernels -> R (rhds)`
+3. Now you can create a `code` cell and execute R commands.
+
+## `config.env` variables.
+
+We need to allow the notebook to read the variables in `config.sh`. We've previously been passing these variables as arguments to each R script, which is useful because it makes the scripts a bit more modular and easy to manage the variables. But now we're going to look at a different approach. In the `code` block add:
+
+```r
+library(here)
+readRenviron(here("config.env"))
+resultsdir <- Sys.getenv("resultsdir")
+```
+
+This will find the `config.env` file in the project's root directory, then read it in, and retrieve the variable it read in.
+
+## Creating a figure
+
+Add the first few lines in `scripts/analysis.r` up to the point that it creates the first plot. Notice that the plot is rendered directly within the notebook, which is ideal for exploration of datasets etc.
+
+## Push to github
+
+Add your `scripts/analysis.ipynb` file to your github repo. When you go to your github page and click on that file, notice that it actually shows you the output from the code as well as the code itself. This makes it very easy to share analysis with others. However:
+
+**Be very careful about what you are displaying in a jupyter notebook! You do not wish to display sensitive information by accident that could then be seen publicly on github!**
