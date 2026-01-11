@@ -24,6 +24,7 @@ IRkernel::installspec(name = "rhds_r", displayname = "R (rhds)")
 ```
 
 5. Run `Rscript install.r` to make these changes
+6. **Now reload your VSCode window by pressing `ctrl+shift+p` or `cmd+shift+p` to open the command palette, and selecting `Developer: Reload window`**
 
 ## Creating a jupyter notebook
 
