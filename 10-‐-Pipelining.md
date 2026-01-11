@@ -1,4 +1,4 @@
-Goal: https://github.com/MRCIEU/rhds-tcga/tree/t10
+Goal: https://github.com/MRCIEU/rhds2026/tree/t10
 
 In this session, we will create a snakemake pipeline.
 
@@ -92,7 +92,7 @@ It should say that it will run two rules - the `download_data` and `all` rules.
 Now try running it:
 
 ```
-snakemake -c1
+snakemake --cores 1
 ```
 
 This will run it with a single core. 
@@ -103,9 +103,9 @@ This will run it with a single core.
 source config.env
 mkdir -p ${docsdir} ${resultsdir} ${datadir}
 snakemake \
+    --cores 1 \
     --use-apptainer \
-    --apptainer-args "--fakeroot -B ${datadir} -B ${resultsdir} -B ${docsdir} -B $(pwd)" \
-    -c1
+    --apptainer-args "--fakeroot -B ${datadir} -B ${resultsdir} -B ${docsdir} -B $(pwd)"
 ```
 
 This will do the same thing again, but this time notice that in the stdout it will have a line:
@@ -125,4 +125,4 @@ Add your Snakefile and README.md changes to github.
 
 ## (Optional) Organise your rules
 
-For larger projects you might want to have different snakefiles for different parts of the pipeline. See how this can be achieved with the `include:` parameter here: https://github.com/MRCIEU/rhds-tcga/tree/t10
+For larger projects you might want to have different snakefiles for different parts of the pipeline. See how this can be achieved with the `include:` parameter here: https://github.com/MRCIEU/rhds2026/tree/t10
