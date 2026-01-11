@@ -123,3 +123,6 @@ So it's actually running this within our container now.
 
 Add your Snakefile and README.md changes to github.
 
+## (Optional) Organise your rules
+
+For larger projects you might want to have different snakefiles for different parts of the pipeline. See how this can be achieved with the `include:` parameter here: https://github.com/MRCIEU/rhds-tcga/tree/t10
