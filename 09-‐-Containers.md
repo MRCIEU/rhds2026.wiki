@@ -67,7 +67,7 @@ apptainer build rhds-tcga-r.sif rhds-tcga-r.def
 If apptainer wasn't already installed, it could have been installed using mamba/conda, e.g. 
 `mamba install conda-forge::apptainer=1.4.4`.
 
-## 4. Try running a command using apptainer
+## 3. Try running a command using apptainer
 
 So now you should be able to run the scripts in your directory within the container, using the software installed and isolated within the container. e.g:
 
@@ -101,7 +101,7 @@ What is this doing:
 > "FATAL:   --fakeroot used without sandbox image or user namespaces".
 > This can be resolved by omitting the `--fakeroot` option.
 
-## 4. Regenerate outputs by following these instructions
+## 5. Regenerate outputs by following these instructions
 
 You can update the README.md to give an option for running the scripts using the container e.g.
 
