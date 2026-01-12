@@ -119,7 +119,7 @@ Hi <github username>! You've successfully authenticated, but GitHub does not pro
 Finally, we need you to demonstrate that you've got this working by running the following:
 
 ```
-curl -O https://gist.githubusercontent.com/explodecomputer/6b328c125ed8129e44de1568cad26349/raw/ee40ac3c17a585c41970db5bbf1dd56bd3012911/rhds-check.sh
+curl -O https://gist.githubusercontent.com/explodecomputer/6b328c125ed8129e44de1568cad26349/raw/dad4e09bd8823cec7c7e36a253c82f4d673ae51b/rhds-check.sh
 bash rhds-check.sh
 ```
 
