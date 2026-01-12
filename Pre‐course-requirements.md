@@ -10,6 +10,10 @@ Before it starts we need you to get some things setup on your computer.
 
 This should be quite a fast process, but we have arranged for some drop in sessions in case you need some help.
 
+## Video walkthrough
+
+See here: https://mediasite.bris.ac.uk/Mediasite/Play/a420edfe9a4a4a0d84924f7e407ea4761d
+
 ## 1. Install required software
 
 ### Visual Studio Code
