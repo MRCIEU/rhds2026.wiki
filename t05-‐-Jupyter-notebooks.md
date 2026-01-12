@@ -5,6 +5,8 @@ In this session we will:
 1. Setup jupyter to work with VSCode and our `rhds` mamba environment
 2. Create a simple jupyter notebook 
 
+**Video walkthrough: https://mediasite.bris.ac.uk/Mediasite/Play/a68f86c036b54160b4207c4b749d82b21d**
+
 ## Setup jupyter
 
 Jupyter lab is already installed but if you need to install it in other environments then it can be installed using mamba e.g. `mamba install anaconda::jupyter`
