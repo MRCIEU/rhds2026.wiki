@@ -5,11 +5,13 @@ In this session we will
 - Setup SSH authentication for our GitHub accounts
 - Setting up git locally
 - Create a new GitHub repository
-- Clone the repository in our scratch space on bluecrystal4
+- Clone the repository in our scratch space on `rhds-server`
 - Add files to the repository
 - Modify files in the repository
 - Create a .gitignore file to avoid accidentally including data in our repository
 - Add a LICENSE to our repository
+
+**Video walkthrough here: https://mediasite.bris.ac.uk/Mediasite/Play/f88edc5d3cb54ceb93982ffebe00e4a11d**
 
 ## Setting up SSH authentication
 
@@ -23,7 +25,7 @@ ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC7VkNqI32eopUYDWZVx... <email address>
 
 In the 'Settings' section of your GitHub account, go to 'SSH and GPG keys', and add your public key.
 
-To test that you are able to authenticate from bluecrystal4, type this command:
+To test that you are able to authenticate from `rhds-server`, type this command:
 
 ```
 ssh -T git@github.com
@@ -136,7 +138,7 @@ This should create a new remote VS Code window on `rhds-server`, but now the wor
 
 Let's add our files to the repository now. On Blackboard you should be able to download the `code1.zip` file (Day 1 / Version control). We will now download it to our local computers, copy it over to `rhds-server`, unzip it, and add the files in there to our github repository.
 
-### Using SFTP to copy files to bluecrystal4
+### Using SFTP to copy files to `rhds-server`
 
 You could use something like WinSCP (Windows) or Cyberduck (Mac), which are GUI based SFTP clients. Or open a new local VSCode window and in the Terminal panel use the command line:
 
