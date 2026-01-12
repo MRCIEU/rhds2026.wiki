@@ -13,6 +13,8 @@ In this session we will
 
 ## Setting up SSH authentication
 
+**Note that you likely got this setup as a pre-course requirement**
+
 Make sure you have your **public** key available e.g. `<keyname>.pub`. It will look a bit like this: 
 
 ```
@@ -35,7 +37,7 @@ If the command works you will see something like:
 Hi <username>! You've successfully authenticated, but GitHub does not provide shell access.
 ```
 
-## Setting up git locally
+## Setting up git
 
 It's useful to set global options for how git will operate:
 
@@ -48,7 +50,7 @@ Now every time you make a commit it will list your information alongside it.
 
 ## Creating a github repository for your project
 
-1. On https://github.com/ click 'New'
+1. On https://github.com/ click the `+` icon and select `Create new repository`
 2. Give it a name e.g `rhds`
 3. Give it a Description
  e.g. "Example project from the Reproducible Health Data Science course"
@@ -56,25 +58,19 @@ Now every time you make a commit it will list your information alongside it.
 5. There are some options for how to initialize it but we’ll come back to those later, for now leave blank and click "Create repository"
 
 
-## Cloning the repository on bluecrystal4
+## Cloning the repository on `rhds-server`
 
-We are going to clone the repository on bluecrystal4. This is where we'll be developing and running our code. It's likely that you will eventually have many projects, each with its own github repository. One idea for how to organise this is to create a folder in your scratch space to host project repositories e.g.
-
-```
-mkdir -p `/mnt/storage/scratch/$USER/repo`
-```
-
-For convenience, you may wish to make a symbolic link in your home directory to this folder e.g.
+We are going to clone the repository on `rhds-server`. This is where we'll be developing and running our code. It's likely that you will eventually have many projects on your servers, each with its own github repository. One idea for how to organise this is to create a folder in an appropriate area to keep all your project repositories e.g.
 
 ```
-ln -s /mnt/storage/scratch/$USER/repo repo
+mkdir -p `/home/$USER/repo`
 ```
 
 Now let's setup the new repository in the `repo` directory:
 
 ```
-mkdir repo/rhds
-cd repo/rhds
+mkdir -p ~/repo/rhds
+cd ~/repo/rhds
 ```
 
 Now, let's get the code suggested by GitHub to turn our new directory into a git directory that is tracked by GitHub:
@@ -103,7 +99,7 @@ If we go back to the GitHub page and refresh, you'll see that the repository has
 
 ## Clone the repository
 
-Notice that our git repository is stored in scratch space on bluecrystal4 - i.e. bluecrystal4 is not backed up. This is ok, because git does the backing up for us. If we manage our git project directories well, they can be deleted with minimal issue because
+Notice that our git repository is stored in the home directory on `rhds-server` - note that this is not backed up. This is ok, because git does the backing up for us. If we manage our git project directories well, they can be deleted with minimal issue because
 
 - All the code in the repository is backed up on GitHub
 - As we'll see later today, we'll try to keep non-git files e.g. data and results in separate directories that can be backed up.
@@ -131,21 +127,21 @@ As long as you keep your GitHub repository in a tidy state, i.e. committing your
 Finally, let's open the repo as a project in VSCode:
 
 ```
-code rhds
+code ~/repo/rhds
 ```
 
-This should create a new remote VS Code window on bluecrystal4, but now the working directory in Terminal is `~/repo/rhds`, and the sidebar shows the files in this directory also.
+This should create a new remote VS Code window on `rhds-server`, but now the working directory in Terminal is `~/repo/rhds`, and the sidebar shows the files in this directory also.
 
 ## Add files to the repository
 
-Let's add our files to the repository now. On Blackboard you should be able to download the `code1.zip` file (Day 1 / Version control). We will now download it to our local computers, copy it over to bluecrystal4, unzip it, and add the files in there to our github repository.
+Let's add our files to the repository now. On Blackboard you should be able to download the `code1.zip` file (Day 1 / Version control). We will now download it to our local computers, copy it over to `rhds-server`, unzip it, and add the files in there to our github repository.
 
 ### Using SFTP to copy files to bluecrystal4
 
 You could use something like WinSCP (Windows) or Cyberduck (Mac), which are GUI based SFTP clients. Or open a new local VSCode window and in the Terminal panel use the command line:
 
 ```
-sftp bc4
+sftp rhds-server
 put code1.zip
 ```
 
