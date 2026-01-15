@@ -16,7 +16,7 @@ On Blackboard you should be able to download the `code2.zip` file (Day 2 / Pract
 Reminder, to transfer the zip file once it's downloaded to your machine, open a new local VSCode window and in the Terminal panel use the command line:
 
 ```
-sftp bc4
+sftp rhds-server
 put code2.zip
 ```
 
