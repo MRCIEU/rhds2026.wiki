@@ -207,6 +207,32 @@ and to read the file from that directory.
 Rather than doing this manually, 
 we can automate this step updating `scripts/download-data.sh`. 
 
+First we need to make sure we're downloading the relevant md5 files and 
+saving them to our data directory. We can do that by adding a couple of lines to our 
+download loop:
+
+```
+echo "Downloading $filename.md5 from $url"
+curl -L $url/${filename}.md5 -o $datadir/${filename}.md5
+```
+
+That is, the download bit of `scripts/download-data.sh` should now look as shown below:
+```
+{
+    read
+    while IFS=, read -r url filename date time size
+    do
+        if [ ! -f $datadir/$filename ]; then
+            echo "Downloading $filename from $url"
+            curl -L $url/$filename -o $datadir/$filename
+
+            echo "Downloading $filename.md5 from $url"
+            curl -L $url/${filename}.md5 -o $datadir/${filename}.md5
+        fi
+    done
+} < files.csv
+```
+
 Add the following code snippet to the end of `scripts/download-data.sh`. 
 This code runs `md5sum` to calculate the MD5 checksum 
 of each data file in `scripts/files.csv`
