@@ -13,7 +13,7 @@ In this session we will
 
 **Video walkthrough here: https://mediasite.bris.ac.uk/Mediasite/Play/f88edc5d3cb54ceb93982ffebe00e4a11d**
 
-## Setting up SSH authentication
+## Setting up SSH authentication from your laptop
 
 > [!NOTE]
 > You can skip this section if you successfully worked through the 
@@ -40,6 +40,35 @@ If the command works you will see something like:
 ```
 Hi <username>! You've successfully authenticated, but GitHub does not provide shell access.
 ```
+
+## Setting up SSH authentication from `rhds-server`
+
+To access GitHub from `rhds-server`, you'll need to provide a copy of your **private** SSH key.  
+This key can be found in the same `.ssh` folder on your laptop/computer as the **public** SSH key 
+that you just copied to GitHub. 
+If your public key file is named `<keyname>.pub`, then your private key will be in the file `<keyname>`.
+It will look a bit like this:
+
+```
+-----BEGIN OPENSSH PRIVATE KEY-----
+klakjdnzNdfkdka1kdkAAAABGakkdlaAAEbmu9uZAAAAAAAAAAABAAAAMwAAAAAAtcc2gt
+...
+...
+...
+...
+-----END OPENSSH PRIVATE KEY-----
+```
+
+Copy the contents of this file
+and then paste the contents into the file `~/.ssh/<keyname>` on `rhds-server`.
+
+It is good practice to keep private key files private, 
+so we will prevent any other users on `rhds-server` from opening it.
+
+```
+chmod go-rwx ~/.ssh/<keyname>
+```
+
 
 ## Setting up git
 
@@ -75,30 +104,6 @@ Now let's setup the new repository in the `repo` directory:
 ```
 mkdir -p ~/repo/rhds
 cd ~/repo/rhds
-```
-
-In order to access GitHub on `rhds-server`, it needs our **private** SSH key.  
-It can be found in the same `.ssh` folder on your laptop/computer as the **public** SSH key you copied to GitHub earlier. 
-If your public key file is named `<keyname>.pub`, then your private key will be in the file `<keyname>`.
-It will look a bit like this:
-
-```
------BEGIN OPENSSH PRIVATE KEY-----
-klakjdnzNdfkdka1kdkAAAABGakkdlaAAEbmu9uZAAAAAAAAAAABAAAAMwAAAAAAtcc2gt
-...
-...
-...
-...
------END OPENSSH PRIVATE KEY-----
-```
-
-Copy the contents of the file
-and paste the contents into the file `~/.ssh/<keyname>` on `rhds-server`.
-It is good practice to keep private key files private, 
-so we will prevent any other users on `rhds-server` from opening it.
-
-```
-chmod go-rwx ~/.ssh/<keyname>
 ```
 
 Now, let's get the code suggested by GitHub to turn our new directory into a git directory that is tracked by GitHub:
