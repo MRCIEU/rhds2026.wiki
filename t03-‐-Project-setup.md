@@ -244,16 +244,15 @@ workdir=$(pwd)
 cd $datadir
 
 # Check md5sums
+echo "" > ${resultsdir}/md5sums.txt
 {
     read
-    while IFS=, read -r filename date time size
+    while IFS=, read -r url filename date time size
     do
-        md5sum -c ${filename}.md5
+        echo "Verifying md5sum for $filename"
+        md5sum -c ${filename}.md5 >> ${resultsdir}/md5sums.txt
     done
-} < $workdir/scripts/files.csv > ${resultsdir}/md5sums.txt
-
-# Navigate back to the original directory
-cd $workdir
+} < $workdir/files.csv
 ```
 
 ## Download the data 
