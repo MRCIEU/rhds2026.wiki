@@ -178,6 +178,12 @@ Here, the `source config.env` is reading in the `config.env` and storing the pat
 
 This becomes a bit clearer on the following lines, starting with `mkdir` where we make the `data` and `results` directories we'd defined in the `config.env`. 
 
+Now we also need to update the download function so that it's sending it's output to the `$datadir` location:
+
+```
+curl -L $url/$filename -o $datadir/$filename
+```
+
 
 ## Generalize `scripts/download-pan-cancer-clinical.r`
 
