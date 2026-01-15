@@ -233,7 +233,7 @@ That is, the download bit of `scripts/download-data.sh` should now look as shown
 } < files.csv
 ```
 
-Add the following code snippet to the end of `scripts/download-data.sh`. 
+Now that `scripts/download-data.sh` is downloading our md5 files, go ahead and add the following code snippet to the end the file. 
 This code runs `md5sum` to calculate the MD5 checksum 
 of each data file in `scripts/files.csv`
 and compares it the downloaded MD5 checksum for that file.
