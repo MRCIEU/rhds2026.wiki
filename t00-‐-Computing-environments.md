@@ -108,6 +108,10 @@ We're going to be doing the majority of this course on a remote server which we'
 
 #### Generating an SSH keypair
 
+> [!NOTE]
+> You can skip this section if you successfully worked through the 
+> [pre-course requirements](https://github.com/MRCIEU/rhds2026/wiki/Pre%E2%80%90course-requirements) and generated SSH key pairs. 
+
 Close your existing VSCode windows. We will now create an SSH keypair to automate authentication for SSH access. 
 
 Open a new VSCode window and open a Terminal and run (Mac)
@@ -138,6 +142,10 @@ cat ~/.ssh/id_ed25519.pub
 
 #### Setting up your SSH-agent (Windows)
 
+> [!NOTE]
+> You can skip this section if you successfully worked through the 
+> [pre-course requirements](https://github.com/MRCIEU/rhds2026/wiki/Pre%E2%80%90course-requirements).
+
 On Windows you may need to get an ssh-agent to hold your keys, and automatically pass them when an SSH connection comes in. To do this, in the local Terminal windows, run these commands:
 
 ```
@@ -149,7 +157,8 @@ ssh-add $env:USERPROFILE\.ssh\id_ed25519
 
 It will ask you for the ssh key passphrase that you just created.
 
-**NOTE:** If this is giving you an error, try closing all VSCode windows and then opening VSCode as an Admin.
+> [!NOTE]
+> If this is giving you an error, try closing all VSCode windows and then opening VSCode as an Admin.
 
 #### Authenticating login to `rhds-server` with keys
 
