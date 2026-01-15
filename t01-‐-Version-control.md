@@ -15,7 +15,9 @@ In this session we will
 
 ## Setting up SSH authentication
 
-**Note that you likely got this setup as a pre-course requirement**
+> [!NOTE]
+> You can skip this section if you successfully worked through the 
+> [pre-course requirements](https://github.com/MRCIEU/rhds2026/wiki/Pre%E2%80%90course-requirements) and generated SSH key pairs.
 
 Make sure you have your **public** key available e.g. `<keyname>.pub`. It will look a bit like this: 
 
