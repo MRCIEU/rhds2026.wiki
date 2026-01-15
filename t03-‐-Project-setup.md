@@ -149,6 +149,12 @@ Commit these changes:
 git commit -m "added scripts dir"
 ```
 
+Also, go ahead and move your `config.env` file to `scripts/` as well. Because we aren't tracking this on git, you can just use the `mv` command itself:
+
+```
+mv config.env .
+```
+
 # Generalise the scripts to use the config paths
 
 Now that we've specified the `data` and `results` directories in `config.env`, we need to update our data download scripts to use this information.
