@@ -265,11 +265,10 @@ echo "" > ${resultsdir}/md5sums.txt
 
 We are finally ready to download data. 
 Do this by running the following commands 
-from the base directory of the repository. 
+from the `scripts` directory of the repository. 
 
 ```
 source config.env
-cd scripts
 bash download-data.sh ${datadir} ${resultsdir}
 Rscript download-pan-cancer-clinical.r ${datadir} ${resultsdir}
 ```
