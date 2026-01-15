@@ -225,19 +225,7 @@ rsync -avh example-project repo/
 
 ## Bash profile
 
-The `.bash_profile` and `.bashrc` are files that are executed as soon as you login or start a bash session. So it's useful to put commands in there that you would routinely use. For example we may wish to have R available whenever we login, so to do this we would find the R module. Open the file:
-
-```
-code ~/.bashrc
-```
-
-Then add this line:
-
-```
-module add languages/R/4.4.1
-```
-
-Create a new Terminal window and you'll notice that `R` is now available.
+The `.bash_profile` and `.bashrc` are files that are executed as soon as you login or start a bash session. So it's useful to put commands in there that you would routinely use. 
 
 ## `$PATH`
 
@@ -247,8 +235,7 @@ The `$PATH` variable is where the command line looks for executable files. For e
 echo $PATH
 ```
 
-Sometimes we would like to install our own software and have it available on the path without having it installed centrally. A tidy way to do this is to place executable files in a folder called `/.local/bin/` (short for "binaries") in the work directory, and place executables there.
-
+Sometimes we would like to install our own software and have it available on the path without having it installed centrally. 
 
 ## Persistent sessions
 
@@ -258,40 +245,10 @@ Sometimes you just need to keep a terminal session running, and prevent it from 
 2. Start an R session (type `R`) and run an R command (e.g. `a <- 1:10`).
 3. Now close your VSCode window - oh no we've disconnected from our R session!
 4. Open a new `rhds-server` session in VSCode
-5. Let's re-attach our persistent session: `tmux a`. You should see that we're back where we left off, that session has continued uninterrupted.
+5. Let's re-attach our persistent session: `tmux attach`. You should see that we're back where we left off, that session has continued uninterrupted.
 6. To detach the session and get back to the normal Terminal press `ctrl+b,d` - like press `ctrl+b`, then let go of the `ctrl` and just press the `d`. You should now be outside of the tmux session. 
-7. You can have multiple sessions, and list all of them with `tumx ls`
+7. You can have multiple sessions, and list all of them with `tmux ls`. To reconnect to a specific session by number, use `tmux attach -t <num>`.
 8. To end a session just type `exit` when you're inside the session (you'll have to exit R first - `q()`).
-
-**IMPORTANT NOTE:** There are four login nodes for bc4. When you login to `bc4login.acrc.bris.ac.uk` you are assigned to a login node at random. Therefore if your tmux session was started on `bc4login1`, and you next login to `bc4login2`, you won't see your tmux session!
-
-Within bc4 you can ssh to different nodes simply, with e.g. `ssh bc4login1`. Or you could modify your local `.ssh/config` file to always login to `bc4login1.acrc.bris.ac.uk` instead of `bc4login.acrc.bris.ac.uk`, by changing the entry in the `HOSTNAME` line.
-
-### Interactive worker nodes on bc4
-
-Persistent sessions are particularly useful if you are trying to run an interactive job on the bc4 worker nodes. Let's give this a go e.g.:
-
-Enter a tmux session
-
-```
-tmux
-```
-
-Submit an interactive job
-
-```
-srun --partition=mrcieu,cpu --account=smed001801 --mem=10GB --time=12:00:00 --cpus-per-task=10 --pty bash -i
-```
-
-Now if you disconnect you can always re-attach to the tmux session.
-
-Tip: You may wish to add this command as an alias in your `~/.bashrc` file e.g.
-
-```
-alias interactive_node="srun --partition=mrcieu,cpu --account=smed001801 --mem=10GB --time=12:00:00 --cpus-per-task=10 --pty bash -i"
-```
-
-Now you'll be able to run the command by just running `interactive_node`.
 
 ## R extension
 
@@ -300,6 +257,7 @@ Though VSCode is technically a text editor, it starts to behave more like an IDE
 In the `example-project` VSCode remote window, do the following:
 
 1. Install the R extension for VSCode.
+2. From the command palette, start R by selecting "R: Create R Terminal"
 2. Install this R package in R: `install.packages("languageserver")`
 2. Create a file in our `example-project` - e.g. `code example.R`
 3. Create a function in the file, e.g. 
