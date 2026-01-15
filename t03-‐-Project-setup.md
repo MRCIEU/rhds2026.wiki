@@ -152,7 +152,7 @@ git commit -m "added scripts dir"
 Also, go ahead and move your `config.env` file to `scripts/` as well. Because we aren't tracking this on git, you can just use the `mv` command itself:
 
 ```
-mv config.env .
+mv ~/repo/rhds/config.env .
 ```
 
 # Generalise the scripts to use the config paths
