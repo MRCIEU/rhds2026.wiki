@@ -67,7 +67,7 @@ Now every time you make a commit it will list your information alongside it.
 We are going to clone the repository on `rhds-server`. This is where we'll be developing and running our code. It's likely that you will eventually have many projects on your servers, each with its own github repository. One idea for how to organise this is to create a folder in an appropriate area to keep all your project repositories e.g.
 
 ```
-mkdir -p `/home/$USER/repo`
+mkdir -p ~/repo
 ```
 
 Now let's setup the new repository in the `repo` directory:
@@ -75,6 +75,30 @@ Now let's setup the new repository in the `repo` directory:
 ```
 mkdir -p ~/repo/rhds
 cd ~/repo/rhds
+```
+
+In order to access GitHub on `rhds-server`, it needs our **private** SSH key.  
+It can be found in the same `.ssh` folder on your laptop/computer as the **public** SSH key you copied to GitHub earlier. 
+If your public key file is named `<keyname>.pub`, then your private key will be in the file `<keyname>`.
+It will look a bit like this:
+
+```
+-----BEGIN OPENSSH PRIVATE KEY-----
+klakjdnzNdfkdka1kdkAAAABGakkdlaAAEbmu9uZAAAAAAAAAAABAAAAMwAAAAAAtcc2gt
+...
+...
+...
+...
+-----END OPENSSH PRIVATE KEY-----
+```
+
+Copy the contents of the file
+and paste the contents into the file `~/.ssh/<keyname>` on `rhds-server`.
+It is good practice to keep private key files private, 
+so we will prevent any other users on `rhds-server` from opening it.
+
+```
+chmod go-rwx ~/.ssh/<keyname>
 ```
 
 Now, let's get the code suggested by GitHub to turn our new directory into a git directory that is tracked by GitHub:
