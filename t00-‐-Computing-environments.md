@@ -24,7 +24,7 @@ to
 
 ## User settings
 
-VSCode is very customisable. For example, we can tell the editor to soft-wrap long lines: `cmd+shift+p` > `View: Toggle word wrap`. This will change it once for one file. Or we could make this the default: `cmd+shift+p` > `Preferences: Open User Settings`. You can search for "wrap" and change the setting there.
+VSCode is very customisable. For example, we can tell the editor to soft-wrap long lines: `cmd+shift+p` > `View: Toggle word wrap` (Windows: use `ctrl+shift+p`). This will change it once for one file. Or we could make this the default: `cmd+shift+p` > `Preferences: Open User Settings`. You can search for "wrap" and change the setting there.
 
 ## The Terminal
 
@@ -33,16 +33,16 @@ See https://code.visualstudio.com/docs/terminal/getting-started
 - Try opening multiple terminals
 - Familiarise yourself with the shortcuts to
     - open a terminal ``ctrl + shift + ` ``
-    - Switch between terminals `cmd + shift + up/down`
+    - Switch between terminals `cmd + shift + up/down` (Windows: `ctrl + pageup/pagedown`)
     - Split a terminal
 
 ### Sending text from the editor to the terminal
 
 It's sometimes convenient to be able to interactively send lines from your scripts to the terminal without having to use the mouse to copy and paste. This is possible in VSCode.
 
-1. Create a new file and choose a language (e.g. `shellscript` so that it interprets bash commands)
+1. Create a new file and then choose a language (e.g. `shellscript` so that it interprets bash commands)
 2. Write a simple command such as `ls`
-3. With your cursor on the same line as the command `cmd + shift + p` to open the command palette, then run `Terminal: Run selected text in active Terminal`. This should send `ls` to the Terminal and execute it.
+3. With your cursor on the same line as the command `cmd + shift + p` (Windows: `ctrl + shift + p`) to open the command palette, then run `Terminal: Run selected text in active Terminal`. This should send `ls` to the Terminal and execute it.
 
 We can make this into a keyboard shortcut by doing it again, but this time clicking the 'cog' symbol on the right of the `Terminal: Run selected text in active Terminal` text. It will prompt you to propose a keyboard shortcut for sending text. Choose something like `alt + shift + enter`
 
@@ -58,9 +58,9 @@ We're going to be doing the majority of this course on a remote server which we'
 
 ### Login to rhds-server
 
-1. Install the following extensions in VSCode:
+1. Install the following extensions in VSCode (click on the 'Extensions' icon in the sidebar on the left):
 
-    - "Remote - SSH"
+    - "Remote - SSH" (hint: find it by typing 'ssh' in the search box)
     - "Remote Explorer"
     - "Remote - SSH: Editing configuration files"
 
@@ -82,7 +82,7 @@ We're going to be doing the majority of this course on a remote server which we'
 
     Your username will be something like `userX`, and the hostname will look something like `ec2-3-95-153-33.compute-1.amazonaws.com`.
 
-    Once you save it you'll see the `rhds-server` option listed in the Remotes sidebar. 
+    Once you save it you'll see the `rhds-server` option listed in the Remotes Explorer sidebar. 
 
 3. Open a new VSCode window on `rhds-server`
 
@@ -186,7 +186,7 @@ This time you might be prompted for a password for the ssh key, but you only nee
 
 There are two main storage areas on `rhds-server
 
-- `${HOME}` - this is your home directory. It is not backed up. You'll do your work here. It's full path is `user/<username>`
+- `${HOME}` - this is your home directory. It is not backed up. You'll do your work here. It's full path is `/users/home/<username>`
 - `/data/<username>` - this is an S3 bucket which you can use as a backup location for data / results
 - `/data/shared` - this is a shared space with read-only data that can be used by everyone
 
@@ -195,12 +195,12 @@ There are two main storage areas on `rhds-server
 You could consider having two main directories in your `${HOME}` directory
 
 ```
-mkdir -p $HOME/data
 mkdir -p $HOME/repo
+ln -s /data/<username> $HOME/data
 ```
 
-- The `data` directory is where you will store data and results from your projects
-- The `repo` directory is where you will store your code, e.g. projects organised into git repositories.
+- The `repo` directory is where you will store your code, e.g. projects organised into git repositories
+- The `data` *symbolic link* points to the directory `/data/<username>` where you will store data and results from your projects 
 
 Every time you login you will by default enter your `$HOME` directory. 
 
