@@ -34,6 +34,32 @@ install.packages(c(
 remotes::install_github("perishky/meffonym@9faface")
 ```
 
+**However**, before running this script, we need to tell R where to install the packages
+because, by default, it will try to install them in a directory that requires privileged acccess. 
+To avoid this, we will tell R to install them in our home directory on `rhds-server` 
+using an `.Renviron` file:
+
+1. Create the directory for the packages:
+
+```
+mkdir -p ~/R/rhds
+```
+
+2. Create the `.Renviron` file.
+
+```
+code ~/.Renviron
+```
+
+3. In the file, we'll tell R to install packages in the directory we just created by 
+adding the following line to `.Renviron`.
+
+```
+R_LIBS_USER="${HOME}/R/rhds"
+```
+
+Don't forget to save the file!
+
 Now when users run `Rscript install.r` it will:
 
 - Set the URL from which to obtain the CRAN packages (posit package manager snapshots from the date 2025-12-07 for Linux machines in this case)
