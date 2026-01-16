@@ -1,5 +1,15 @@
 Goal: https://github.com/MRCIEU/rhds2026/tree/t2
 
+In this session we will
+describe and demonstrate an approach for 
+controlling the versions of R and R packages that we install and use. 
+
+This will involve a few relatively simple steps:
+
+* Installing conda/mamba
+* Using conda/mamba to install R
+* Using Posit package manager to install R packages
+
 ## R packages
 
 With the current R installation, users can install packages in the usual way e.g.:
