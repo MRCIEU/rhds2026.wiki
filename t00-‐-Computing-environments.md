@@ -148,8 +148,8 @@ To do this, complete the following steps:
 
 1. Press the **Windows Key**.
 2. Type "PowerShell".
-3. Right-click on Windows PowerShell (or Terminal) and select "Run as Administrator" 
-4. Run the following commands in the PowerShell window
+3. Right-click on Windows PowerShell (or Terminal).
+4. Run the following commands in the PowerShell window:
 ```
 Get-Service ssh-agent | Set-Service -StartupType Automatic
 Start-Service ssh-agent
@@ -160,7 +160,10 @@ ssh-add $env:USERPROFILE\.ssh\id_ed25519
 It will ask you for the ssh key passphrase that you just created.
 
 > [!NOTE]
-> If this fails, e.g. if you cannot run PowerShell "as Administrator", all is not lost! 
+> If this fails, close the PowerShell window and try running PowerShell with 
+> elevated privileges by right clicking on the PowerShell icon and selecting 
+> "Run as Administrator". 
+> If this option is not available or if this still fails, all is not lost! 
 > You can safely skip this step for now, 
 > we will explain later how to work around this problem.
 
