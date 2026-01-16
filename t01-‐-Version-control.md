@@ -53,7 +53,7 @@ Hi <username>! You've successfully authenticated, but GitHub does not provide sh
 > If this fails, then a quick but less ideal solution is to 
 > manually provide a copy of your **private** SSH key to `rhds-server`.  
 > This key can be found in the same `.ssh` folder on your laptop/computer as the **public** SSH key 
-> that you just copied to GitHub. 
+> that you copied to GitHub. 
 > If your public key file is named `<keyname>.pub`, then your private key will be in the file `<keyname>`.
 > It will look a bit like this:
 > 
