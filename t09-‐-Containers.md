@@ -90,6 +90,13 @@ What is this doing:
   and any files in the data, results or docs directories (`-B ${datadir} -B ${resultsdir} -B ${docsdir}`). 
 - The `--fakeroot` argument tells apptainer to run as root within the container.
 
+If this command was successful, you should see an updated report `analysis.html` in `${docsdir}`. 
+Check the modification date/time like this:
+
+```
+ls -l ${docsdir}/analysis.html
+```
+
 > [!NOTE] 
 > On some systems `--fakeroot` may generate an
 > error. The error message would say something like
