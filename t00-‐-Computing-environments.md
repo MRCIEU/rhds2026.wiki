@@ -142,12 +142,14 @@ cat ~/.ssh/id_ed25519.pub
 
 #### Setting up your SSH-agent (Windows)
 
-> [!NOTE]
-> You can skip this section if you successfully worked through the 
-> [pre-course requirements](https://github.com/MRCIEU/rhds2026/wiki/Pre%E2%80%90course-requirements).
+On Windows, VSCode will need to get the **Windows** ssh-agent to hold your keys
+and automatically pass them when requesting an SSH connection. 
+To do this, complete the following steps:
 
-On Windows you may need to get an ssh-agent to hold your keys, and automatically pass them when an SSH connection comes in. To do this, in the local Terminal windows, run these commands:
-
+1. Press the **Windows Key**.
+2. Type "PowerShell".
+3. Right-click on Windows PowerShell (or Terminal) and select "Run as Administrator" 
+4. Run the following commands in the PowerShell window
 ```
 Get-Service ssh-agent | Set-Service -StartupType Automatic
 Start-Service ssh-agent
@@ -158,7 +160,9 @@ ssh-add $env:USERPROFILE\.ssh\id_ed25519
 It will ask you for the ssh key passphrase that you just created.
 
 > [!NOTE]
-> If this is giving you an error, try closing all VSCode windows and then opening VSCode as an Admin.
+> If this fails, e.g. if you cannot run PowerShell "as Administrator", all is not lost! 
+> You can safely skip this step for now, 
+> we will explain later how to work around this problem.
 
 #### Authenticating login to `rhds-server` with keys
 
