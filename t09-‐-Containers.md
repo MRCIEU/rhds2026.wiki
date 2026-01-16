@@ -79,16 +79,8 @@ apptainer run \
     -B $(pwd) \
     -B ${datadir} -B ${resultsdir} -B ${docsdir} \
     rhds-tcga-r.sif \
-    quarto render scripts/analysis.qmd
+    quarto render scripts/analysis.qmd --output-dir ${docsdir}
 ```
-
-## 4. Provide instructions for running scripts within containers
-
-Revise `README.md` to include instructions for running scripts using the container,
-   e.g. run the following to predict proteins within the container.
-
-
-Alternatively, you could update the `run-all.sh` script to run everything within the container.
 
 What is this doing:
 
@@ -96,14 +88,42 @@ What is this doing:
 - It's using the scripts and files outside the container, which we specify with the `-B` flags - telling apptainer which directories to make available for the run command
 - The `--fakeroot` tells apptainer to run as root within the container.
 
-> **Note:** on some systems `--fakeroot` may generate an
+> [!NOTE] 
+> on some systems `--fakeroot` may generate an
 > error. The error message would say something like
 > "FATAL:   --fakeroot used without sandbox image or user namespaces".
 > This can be resolved by omitting the `--fakeroot` option.
 
-## 5. Regenerate outputs by following these instructions
+## 4. Provide instructions for running scripts within containers
 
-You can update the README.md to give an option for running the scripts using the container e.g.
+### Option 1--provide instructions for running each command
+
+For example, "run the following to predict proteins within the container":
+
+```
+apptainer run \
+    --fakeroot \
+    -B $(pwd) \
+    -B ${datadir} -B ${resultsdir} -B ${docsdir} \
+    rhds-tcga-r.sif \
+    Rscript scripts/predict-proteins.r $datadir $resultsdir
+```
+
+### Option 2--update `run-all.sh` so that each command runs within the container
+
+For example, replace the line `Rscript predict-proteins.r $datadir $resultsdir` with 
+```
+apptainer run \
+    --fakeroot \
+    -B $(pwd) \
+    -B ${datadir} -B ${resultsdir} -B ${docsdir} \
+    rhds-tcga-r.sif \
+    Rscript scripts/predict-proteins.r $datadir $resultsdir
+```
+
+### Option 3--show how to run `run-all.sh` within the container
+
+Add the following to `README.md`:
 
 ```
 source config.env
@@ -116,5 +136,9 @@ apptainer run \
     bash run-all.sh
 ```
 
-Once outputs have been regenerated successfully, **don't forget to push
-the new file `rhds-tcga-r.def` and `README.md` to GitHub.**
+This is almost certainly the easiest option because only one command 
+needs to be documented in `README.md` and nothing needs to change in `run-all.sh`!
+
+> [!NOTE]
+> Once outputs have been regenerated successfully, **don't forget to push
+> the new file `rhds-tcga-r.def` and `README.md` to GitHub.**
