@@ -56,27 +56,26 @@ Hi <username>! You've successfully authenticated, but GitHub does not provide sh
 > that you just copied to GitHub. 
 > If your public key file is named `<keyname>.pub`, then your private key will be in the file `<keyname>`.
 > It will look a bit like this:
-
-```
------BEGIN OPENSSH PRIVATE KEY-----
-klakjdnzNdfkdka1kdkAAAABGakkdlaAAEbmu9uZAAAAAAAAAAABAAAAMwAAAAAAtcc2gt
-...
-...
-...
-...
------END OPENSSH PRIVATE KEY-----
-```
-
-> [!NOTE]
+> 
+> ```
+> -----BEGIN OPENSSH PRIVATE KEY-----
+> klakjdnzNdfkdka1kdkAAAABGakkdlaAAEbmu9uZAAAAAAAAAAABAAAAMwAAAAAAtcc2gt
+> ...
+> ...
+> ...
+> ...
+> -----END OPENSSH PRIVATE KEY-----
+> ```
+>
 > Copy the contents of this file
 > and then paste the contents into the file `~/.ssh/<keyname>` on `rhds-server`.
 >
 > It is good practice to keep private key files private, 
 > so we will prevent any other users on `rhds-server` from opening it.
-
-```
-chmod go-rwx ~/.ssh/<keyname>
-```
+> 
+> ```
+> chmod go-rwx ~/.ssh/<keyname>
+> ```
 
 ## Setting up git
 
