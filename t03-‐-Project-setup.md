@@ -9,6 +9,8 @@ In this session we will
 * Generalise the scripts to use the config paths
 * Perform data download 
 
+**Video walkthrough here:  https://mediasite.bris.ac.uk/Mediasite/Play/21195d0b1b22461196572ad2150f99a41d**
+
 ## Describe the download task 
 
 So far our project has two main scripts, `download-data.sh` and `download-pan-cancer-clinical.r`, each of which functions to download specific remote data resources to a local machine.
