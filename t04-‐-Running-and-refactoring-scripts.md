@@ -7,6 +7,8 @@ In this session we will
 * Refactor the raw script into seperate scripts
 * Document our updates
 
+**Video walkthrough here https://mediasite.bris.ac.uk/Mediasite/Play/1097bd6df07040a2949da9203d1137081d**
+
 ## Get a new raw script for analyzing our data
 
 Like you did in the `01-‐-Version-control` session, we'll again be downloading a script and adding it to our project.
