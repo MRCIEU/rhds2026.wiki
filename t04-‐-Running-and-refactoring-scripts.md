@@ -11,7 +11,7 @@ In this session we will
 
 Like you did in the `01-‐-Version-control` session, we'll again be downloading a script and adding it to our project.
 
-At https://github.com/MRCIEU/rhds2026/blob/main/run-analysis.r, you should see an initial analysis file `run-analysis.r`. Download the file to your local computer by clicking the 'Download raw file' button at the top of the page. As before, use sftp to transfer the file to the `rhds-server`.
+At https://github.com/MRCIEU/rhds2026/blob/main/run-analysis.r you should see an initial analysis file, called `run-analysis.r`. Download the file to your local computer by clicking the 'Download raw file' button at the top of the page. As before, use sftp to transfer the file to the `rhds-server`.
 
 Reminder, to transfer the R file once it's downloaded to your machine, open a new local VSCode window and in the Terminal panel use the command line:
 
