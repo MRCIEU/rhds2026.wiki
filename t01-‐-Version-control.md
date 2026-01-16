@@ -2,14 +2,13 @@ Goal: https://github.com/MRCIEU/rhds2026/tree/t1
 
 In this session we will
 
-- Setup SSH authentication for our GitHub accounts
-- Setting up git locally
+- Setup SSH authentication for GitHub access on `rhds-server`
 - Create a new GitHub repository
-- Clone the repository in our scratch space on `rhds-server`
+- Clone the repository on `rhds-server`
 - Add files to the repository
 - Modify files in the repository
 - Create a .gitignore file to avoid accidentally including data in our repository
-- Add a LICENSE to our repository
+- Embed git into your workflow
 
 **Video walkthrough here: https://mediasite.bris.ac.uk/Mediasite/Play/f88edc5d3cb54ceb93982ffebe00e4a11d**
 
