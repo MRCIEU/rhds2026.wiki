@@ -91,41 +91,36 @@ What is this doing:
 - The `--fakeroot` argument tells apptainer to run as root within the container.
 
 > [!NOTE] 
-> on some systems `--fakeroot` may generate an
+> On some systems `--fakeroot` may generate an
 > error. The error message would say something like
 > "FATAL:   --fakeroot used without sandbox image or user namespaces".
 > This can be resolved by omitting the `--fakeroot` option.
 
 ## 4. Provide instructions for running scripts within containers
 
-### Option 1--provide instructions for running each command
+This is called 'containerization'. 
+There are three different ways to do this:
 
-For example, "run the following to predict proteins within the container":
+### Option 1-instructions for individual commands
 
-```
-apptainer run \
-    --fakeroot \
-    -B $(pwd) \
-    -B ${datadir} -B ${resultsdir} -B ${docsdir} \
-    rhds-tcga-r.sif \
-    Rscript scripts/predict-proteins.r $datadir $resultsdir
-```
+Add instructions to `README.md` for running each command in `run-all.sh` 
+individually within a container.  
 
-### Option 2--update `run-all.sh` so that each command runs within the container
+e.g. add the apptainer/quarto command given above to `README.md`
 
-For example, replace the line `Rscript predict-proteins.r $datadir $resultsdir` with 
-```
-apptainer run \
-    --fakeroot \
-    -B $(pwd) \
-    -B ${datadir} -B ${resultsdir} -B ${docsdir} \
-    rhds-tcga-r.sif \
-    Rscript scripts/predict-proteins.r $datadir $resultsdir
-```
+### Option 2-update `run-all.sh`
 
-### Option 3--show how to run `run-all.sh` within the container
+Instead of adding a load of instructions in `README.md`, 
+modify `run-all.sh` so that each individual command is run within a container. 
 
-Add the following to `README.md`:
+e.g. replace the line `quarto render analysis.qmd --output-dir $docsdir` in `run-all.sh` 
+with the apptainer/quarto command given above.
+
+### Option 3-execute `run-all.sh` entirely within a container
+
+This is probably the easiest option because `run-all.sh`
+does not need to be changed and only the following instruction 
+needs to be added to `README.md`:
 
 ```
 source config.env
@@ -137,9 +132,6 @@ apptainer run \
     rhds-tcga-r.sif \
     bash run-all.sh
 ```
-
-This is almost certainly the easiest option because only one command 
-needs to be documented in `README.md` and nothing needs to change in `run-all.sh`!
 
 > [!NOTE]
 > Once outputs have been regenerated successfully, **don't forget to push
