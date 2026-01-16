@@ -84,9 +84,11 @@ apptainer run \
 
 What is this doing:
 
-- We're telling apptainer to run the quarto script using the software within the `rhds-tcga-r.sif` image
-- It's using the scripts and files outside the container, which we specify with the `-B` flags - telling apptainer which directories to make available for the run command
-- The `--fakeroot` tells apptainer to run as root within the container.
+- We're telling apptainer to run the quarto script using the software within the `rhds-tcga-r.sif` container. 
+- Thus, all software packages used are those installed in the container.
+- The only things accessed outside the container are the scripts because they are in the present working directory (`-B $(pwd)`)
+  and any files in the data, results or docs directories (`-B ${datadir} -B ${resultsdir} -B ${docsdir}`). 
+- The `--fakeroot` argument tells apptainer to run as root within the container.
 
 > [!NOTE] 
 > on some systems `--fakeroot` may generate an
