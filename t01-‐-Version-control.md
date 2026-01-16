@@ -98,7 +98,7 @@ Now every time you make a commit it will list your information alongside it.
 5. There are some options for how to initialize it but we’ll come back to those later, for now leave blank and click "Create repository"
 
 
-## Cloning the repository on `rhds-server`
+## Creating a repository on `rhds-server`
 
 We are going to clone the repository on `rhds-server`. This is where we'll be developing and running our code. It's likely that you will eventually have many projects on your servers, each with its own github repository. One idea for how to organise this is to create a folder in an appropriate area to keep all your project repositories e.g.
 
