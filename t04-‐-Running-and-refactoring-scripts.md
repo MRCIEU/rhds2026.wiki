@@ -24,7 +24,7 @@ Now back on bc4, unzip the file and and then copy the output file, `run-analysis
 
 ```
 unzip ~/code2.zip
-cd scripts
+cd repo/rhds/scripts
 cp ~/run-analysis.r .
 ```
 
