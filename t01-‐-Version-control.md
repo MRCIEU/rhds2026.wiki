@@ -29,25 +29,33 @@ In the 'Settings' section of your GitHub account, go to 'SSH and GPG keys', and 
 
 To test that you are able to authenticate from `rhds-server`, type this command:
 
+## Setting up SSH authentication from `rhds-server`
+
+Ideally, this should just work because, in the previous session, 
+we requested SSH agent forwarding in our SSH config file. 
+This means that your **private** key (which acts a bit like a password) 
+is being used in the background to authenticate any ssh activities.
+
+To test this, run the following command on `rhds-server`:
+
 ```
 ssh -T git@github.com
 ```
 
-This performs a 'test' ssh login to github using your ssh keys. Note that in the previous session we should have set up agent forwarding so that your **private** key (which acts a bit like a password) is being used in the background to authenticate any ssh activities.
-
+This performs a 'test' ssh login to github using your ssh keys. 
 If the command works you will see something like:
 
 ```
 Hi <username>! You've successfully authenticated, but GitHub does not provide shell access.
 ```
 
-## Setting up SSH authentication from `rhds-server`
-
-To access GitHub from `rhds-server`, you'll need to provide a copy of your **private** SSH key.  
-This key can be found in the same `.ssh` folder on your laptop/computer as the **public** SSH key 
-that you just copied to GitHub. 
-If your public key file is named `<keyname>.pub`, then your private key will be in the file `<keyname>`.
-It will look a bit like this:
+> [!NOTE]
+> If this fails, then a quick but less ideal solution is to 
+> manually provide a copy of your **private** SSH key to `rhds-server`.  
+> This key can be found in the same `.ssh` folder on your laptop/computer as the **public** SSH key 
+> that you just copied to GitHub. 
+> If your public key file is named `<keyname>.pub`, then your private key will be in the file `<keyname>`.
+> It will look a bit like this:
 
 ```
 -----BEGIN OPENSSH PRIVATE KEY-----
@@ -59,16 +67,15 @@ klakjdnzNdfkdka1kdkAAAABGakkdlaAAEbmu9uZAAAAAAAAAAABAAAAMwAAAAAAtcc2gt
 -----END OPENSSH PRIVATE KEY-----
 ```
 
-Copy the contents of this file
-and then paste the contents into the file `~/.ssh/<keyname>` on `rhds-server`.
+> Copy the contents of this file
+> and then paste the contents into the file `~/.ssh/<keyname>` on `rhds-server`.
 
-It is good practice to keep private key files private, 
-so we will prevent any other users on `rhds-server` from opening it.
+> It is good practice to keep private key files private, 
+> so we will prevent any other users on `rhds-server` from opening it.
 
 ```
 chmod go-rwx ~/.ssh/<keyname>
 ```
-
 
 ## Setting up git
 
