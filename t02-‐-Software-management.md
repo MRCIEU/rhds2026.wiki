@@ -1,37 +1,8 @@
 Goal: https://github.com/MRCIEU/rhds2026/tree/t2
 
-## Configuring R
-
-Before trying to install R packages, 
-we need to tell R where to install them
-because, by default, it will try to install them in a directory that requires privileged acccess. 
-To avoid this, we will tell R to install and access them in our home directory on `rhds-server` 
-using an `.Renviron` file:
-
-1. Create the directory for the packages:
-
-```
-mkdir -p ~/R/rhds
-```
-
-2. Create the `.Renviron` file.
-
-```
-code ~/.Renviron
-```
-
-3. In the file, we'll tell R to install packages in the directory we just created by 
-adding the following line to `.Renviron`.
-
-```
-R_LIBS_USER="${HOME}/R/rhds"
-```
-
-Don't forget to save the file!
-
 ## R packages
 
-Users can install packages in the usual way e.g.:
+With the current R installation, users can install packages in the usual way e.g.:
 
 ```
 install.packages("ggplot2")
@@ -63,7 +34,7 @@ install.packages(c(
 remotes::install_github("perishky/meffonym@9faface")
 ```
 
-Now when users run `Rscript install.r` it will:
+Now when users run this script (**please do not run it yet!**), it will do the following:
 
 - Set the URL from which to obtain the CRAN packages (posit package manager snapshots from the date 2025-12-07 for Linux machines in this case)
 - Install packages as they were built on that day
@@ -140,6 +111,32 @@ Now we can install our R packages to this location, so that whenever we activate
 ```
 Rscript install.r
 ```
+
+> [!NOTE]
+> Because we just installed R packages using a version of R installed in a mamba environment, 
+> all R packages will be installed in the mamba directory (typically `miniforge3`)
+> in our home directory. If for some reason we were forced to work outside mamba
+> using R installed by a system administrator, 
+> then running the `install.r` script would likely attempt to install 
+> the packages in directories that require privileged access.
+> To prevent this error, we would need to tell R to install packages
+> in our home directory using an `.Renviron` file:
+> 
+> 1. Create the directory for the packages:
+> ```
+> mkdir -p ~/R/rhds
+> ```
+> 2. Create the `.Renviron` file.
+> ```
+> code ~/.Renviron
+> ```
+> 
+> 3. In the file, tell R to install packages in the directory we just created by 
+> adding the following line to `.Renviron`.
+> 
+> ```
+> R_LIBS_USER="${HOME}/R/rhds"
+> ```
 
 ### Save the conda environment so that it can be regenerated
 
