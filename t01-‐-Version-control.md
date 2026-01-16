@@ -67,9 +67,10 @@ klakjdnzNdfkdka1kdkAAAABGakkdlaAAEbmu9uZAAAAAAAAAAABAAAAMwAAAAAAtcc2gt
 -----END OPENSSH PRIVATE KEY-----
 ```
 
+> [!NOTE]
 > Copy the contents of this file
 > and then paste the contents into the file `~/.ssh/<keyname>` on `rhds-server`.
-
+>
 > It is good practice to keep private key files private, 
 > so we will prevent any other users on `rhds-server` from opening it.
 
