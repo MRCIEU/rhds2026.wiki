@@ -4,8 +4,8 @@ In this session, we will:
 
 1. Define a container image for running scripts
 2. Create the container image according the definition
-3. Provide instructions for running scripts within containers
-4. Regenerate outputs by following these instructions
+3. Try running a command within a container
+4. Provide instructions for running scripts within containers
 
 ## 1. Define a container image 
 
@@ -67,7 +67,7 @@ apptainer build rhds-tcga-r.sif rhds-tcga-r.def
 If apptainer wasn't already installed, it could have been installed using mamba/conda, e.g. 
 `mamba install conda-forge::apptainer=1.4.4`.
 
-## 3. Try running a command using apptainer
+## 3. Try running a command within a container
 
 So now you should be able to run the scripts in your directory within the container, using the software installed and isolated within the container. e.g:
 
