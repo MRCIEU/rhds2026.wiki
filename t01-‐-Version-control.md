@@ -137,7 +137,7 @@ Line by line:
 
 If we go back to the GitHub page and refresh, you'll see that the repository has been initialised with a single file - a nearly empty `README.md`. 
 
-## Clone the repository
+## Cloning the repository
 
 Notice that our git repository is stored in the home directory on `rhds-server` - note that this is not backed up. This is ok, because git does the backing up for us. If we manage our git project directories well, they can be deleted with minimal issue because
 
@@ -172,7 +172,7 @@ code ~/repo/rhds
 
 This should create a new remote VS Code window on `rhds-server`, but now the working directory in Terminal is `~/repo/rhds`, and the sidebar shows the files in this directory also.
 
-## Add files to the repository
+## Adding files to the repository
 
 Let's add our files to the repository now. On Blackboard you should be able to download the `code1.zip` file (Day 1 / Version control). We will now download it to our local computers, copy it over to `rhds-server`, unzip it, and add the files in there to our github repository.
 
@@ -185,7 +185,7 @@ sftp rhds-server
 put code1.zip
 ```
 
-### Add the files to the github repo
+### Adding the files to the repo locally
 
 Navigate to the git project if not there already
 
@@ -211,7 +211,11 @@ Now we're in our git workflow. "Add", "Commit", "Push". Let's look at the status
 git status
 ```
 
-It tells us that there are some untracked files. First stage the files:
+It tells us that there are some untracked files. 
+
+### Adding the files to the repo on GitHub
+
+First stage the files:
 
 ```
 git add download-data.sh download-pan-cancer-clinical.r files.csv
