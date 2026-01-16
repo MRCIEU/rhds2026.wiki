@@ -62,10 +62,10 @@ We will use the [miniforge](https://github.com/conda-forge/miniforge) distributi
 
 ```
 curl -L -O "https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-$(uname)-$(uname -m).sh"
-bash Miniforge3-$(uname)-$(uname -m).sh -p ${WORK}/opt/miniforge3
+bash Miniforge3-$(uname)-$(uname -m).sh -p ${HOME}/miniforge3
 ```
 
-- Suggest installing it in this location: `/mnt/storage/scratch/<YOUR BC4 USERNAME>/opt/miniforge3`
+- Suggest installing it in this location: `/home/<your username>/miniforge3`
 - Suggest choosing `no` when it asks if you want conda to be activated on startup
 
 After it's installed, we can write a script to manually activate mamba. e.g. create a new script `code ~/initMamba.sh` and add the following to it:
@@ -73,8 +73,8 @@ After it's installed, we can write a script to manually activate mamba. e.g. cre
 ```
 #!/bin/bash
 
-eval "$(/mnt/storage/scratch/${USER}/opt/miniforge3/bin/conda shell.bash hook)" 
-. "/mnt/storage/scratch/${USER}/opt/miniforge3/etc/profile.d/mamba.sh"
+eval "$(/home/${USER}/miniforge3/bin/conda shell.bash hook)" 
+. "/home/${USER}/miniforge3/etc/profile.d/mamba.sh"
 
 ```
 
