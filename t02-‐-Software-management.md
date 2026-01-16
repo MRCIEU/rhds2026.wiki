@@ -31,7 +31,7 @@ Don't forget to save the file!
 
 ## R packages
 
-R is installed on the server for all users. Users can install packages in the usual way e.g.:
+Users can install packages in the usual way e.g.:
 
 ```
 install.packages("ggplot2")
