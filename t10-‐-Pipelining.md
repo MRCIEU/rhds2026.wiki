@@ -3,7 +3,7 @@ Goal: https://github.com/MRCIEU/rhds2026/tree/t10
 In this session, we will create a snakemake pipeline.
 
 - Install required packages
-- Define our pipeline using a Snakefile
+- Create a Snakefile
 - Execute the Snakefile within a mamba environment
 - Execute Snakefile commands within a container
 
@@ -72,14 +72,21 @@ rule download_data:
 - The `download_data` rule takes the `files.csv` file as an input and expects to produce the `md5sums.txt` file and a log file.
 - We've specified which container to use, though see later for how to ensure that parameter is used.
 
-You could perform a dry-run to see what it would do:
+## Execute the Snakefile within a mamba environment
 
+Ensure that the `rhds` mamba environment has been activated:
+```
+mamba activate rhds
+```
+
+Before executing the Snakefile, 
+you might want to perform a dry-run to see what it would do:
 ```
 snakemake -n
 ```
 
-You likely still have the data that was downloaded in a previous session in this course.  
-If so, then the snakemake output will indicate that nothing more is to be done:
+You likely still have the data you downloaded earlier in this course.  
+If so, then the snakemake output will indicate that there is nothing to be done:
 ```
 Building DAG of jobs...
 Nothing to be done (all requested files are present and up to date).
@@ -87,33 +94,34 @@ Nothing to be done (all requested files are present and up to date).
 Rules with missing metadata: download_data
 ```
 
-If you see this, then delete `md5sums.txt` and run it again to see what happens 
+If you see this, then delete `md5sums.txt` and perform a dry-run again to see what happens 
 when snakemake sees something that needs to be done: 
 
 ```
-rm /data/<username>/rhds/results/md5sums.txt
+rm -rf ${resultsdir}/md5sums.txt
 snakemake -n 
 ```
 
 Now, the snakemake output should indicate that two rules need to be run - the `download_data` and `all` rules.
 
-Now try running it:
+Now execute the Snakefile:
 
 ```
 snakemake --cores 1
 ```
 
-This will run it with a single core. 
+As the `cores` argument indicates, the execution will only use a single compute core. 
 
 After it is finished, you should see that `md5sums.txt` has been regenerated:
 
 ```
-ls -l /data/<username>/rhds/results/md5sums.txt
+ls -l ${resultsdir}/md5sums.txt
 ```
 
-## Run snakemake using containers
+## Execute Snakefile commands within a container
 
-We can specify how snakemake should run the containers by adding arguments for the execution command:
+We can specify that snakemake should run each command within a container 
+with additional arguments:
 
 ```
 source config.env
@@ -124,17 +132,22 @@ snakemake \
     --apptainer-args "--fakeroot -B ${datadir} -B ${resultsdir} -B ${docsdir} -B $(pwd)"
 ```
 
-This will do the same thing as before again, but this time notice that in the stdout it will have a line:
+This will do the same thing as before, but this time notice that in the stdout it will have a line:
 
 ```
 Activating singularity image rhds-tcga-r.sif
 ```
 
-So it's actually running this within our container now.
+So it's actually running each command in the pipeline within our container now.
 
-**To actually see if it runs properly, you will have to delete the existing results in `$resultsdir` in order for snakemake to identify rules that haven't already been resolved!**
+As before, if you want to see the pipeline in action, you'll need to delete 
+the `md5sums.txt` file that it generates and then re-execute the pipeline:
 
-## Update the README.md and the Snakemake files
+```
+rm -rf ${resultsdir}/md5sums.txt
+```
+
+## Update the README.md and the Snakemake file
 
 - Add instructions for installing and running the pipeline to the `readme.md` file.
 - Update the Snakefile to have a different rule for each step of the pipeline. The main `input` into the `all` rule will be the `$docsdir/analysis.html` file.
