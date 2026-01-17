@@ -105,6 +105,12 @@ snakemake --cores 1
 
 This will run it with a single core. 
 
+After it is finished, you should see that `md5sums.txt` has been regenerated:
+
+```
+ls -l /data/<username>/rhds/results/md5sums.txt
+```
+
 ## Run snakemake using containers
 
 We can specify how snakemake should run the containers by adding arguments for the execution command:
