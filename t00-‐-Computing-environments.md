@@ -111,38 +111,38 @@ We're going to be doing the majority of this course on a remote server which we'
 > [!NOTE]
 > You can skip this section if you successfully worked through the 
 > [pre-course requirements](https://github.com/MRCIEU/rhds2026/wiki/Pre%E2%80%90course-requirements) and generated SSH key pairs. 
-
-Close your existing VSCode windows. We will now create an SSH keypair to automate authentication for SSH access. 
-
-Open a new VSCode window and open a Terminal and run (Mac)
-
-```
-ssh-keygen -t ed25519 -C <your email address>
-```
-
-(Windows)
-
-```
-ssh-keygen.exe -t ed25519 -C <your email address>
-```
-
-It will ask you where to save it (allow the default) and ask you for a passphrase. Choose a long and easily memorably passphrase!
-
-This creates two files:
-
-- `~/.ssh/id_ed25519` - this is your **private** key. It's like a password. Don't share it with anybody!
-- `~/.ssh/id_ed25519.pub` - this is your **public** key. It's like a username. It's safe to put on other servers etc to use to identify yourself.
-
-You can see what they look like with
-
-```
-cat ~/.ssh/id_ed25519
-cat ~/.ssh/id_ed25519.pub
-```
+> 
+> Close your existing VSCode windows. We will now create an SSH keypair to automate authentication for SSH access. 
+> 
+> Open a new VSCode window and open a Terminal and run (Mac)
+> 
+> ```
+> ssh-keygen -t ed25519 -C <your email address>
+> ```
+> 
+> (Windows)
+> 
+> ```
+> ssh-keygen.exe -t ed25519 -C <your email address>
+> ```
+> 
+> It will ask you where to save it (allow the default) and ask you for a passphrase. Choose a long and easily memorably passphrase!
+> 
+> This creates two files:
+> 
+> - `~/.ssh/id_ed25519` - this is your **private** key. It's like a password. Don't share it with anybody!
+> - `~/.ssh/id_ed25519.pub` - this is your **public** key. It's like a username. It's safe to put on other servers etc to use to identify yourself.
+> 
+> You can see what they look like with
+> 
+> ```
+> cat ~/.ssh/id_ed25519
+> cat ~/.ssh/id_ed25519.pub
+> ```
 
 #### Setting up your SSH-agent (Windows)
 
-On Windows, VSCode will need to get the **Windows** ssh-agent to hold your keys
+**On Windows**, VSCode will need to get the **Windows** ssh-agent to hold your keys
 and automatically pass them when requesting an SSH connection. 
 To do this, complete the following steps:
 
