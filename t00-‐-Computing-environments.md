@@ -167,6 +167,15 @@ It will ask you for the ssh key passphrase that you just created.
 > You can safely skip this step for now, 
 > we will explain later how to work around this problem.
 
+#### Setting up your SSH agent (Mac)
+
+1. In a Terminal window run `eval $(ssh-agent)`
+2. Run `ssh-add ~/.ssh/id_ed25519`
+
+Now to check that your agent is holding your key type `ssh-add -l`, you should see that it lists your key.
+
+You may need to run these lines every time you restart your computer. 
+
 #### Authenticating login to `rhds-server` with keys
 
 To use these keys to authenticate login to `rhds-server` we need to put the **public** key on `rhds-server` so it knows who we are.
