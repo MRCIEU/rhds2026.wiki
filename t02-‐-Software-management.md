@@ -76,31 +76,23 @@ bash Miniforge3-$(uname)-$(uname -m).sh -p ${HOME}/miniforge3
 ```
 
 - Suggest installing it in this location: `/home/<your username>/miniforge3`
-- Suggest choosing `no` when it asks if you want conda to be activated on startup
+- Suggest choosing `yes` when it asks if you want conda to be initialised
 
-After it's installed, we can write a script to manually activate mamba. e.g. create a new script `code ~/initMamba.sh` and add the following to it:
+After it's installed, close the current terminal and open a new one.
 
-```
-#!/bin/bash
-
-eval "$(/home/${USER}/miniforge3/bin/conda shell.bash hook)" 
-. "/home/${USER}/miniforge3/etc/profile.d/mamba.sh"
+Now you should be able to activate mamba with:
 
 ```
-
-Now you should be able to initialise mamba with
-
-```
-source ~/initMamba.sh
+mamba activate
 ```
 
-You will now see that `(base)` appears at the start of your command prompt, indicating that you are in the base conda environment. Check that mamba works with:
+You will now see that `(base)` appears at the start of your command prompt, indicating that you are in the base mamba environment. Check that mamba works with:
 
 ```
 mamba --version
 ```
 
-### Create conda environment with R and Bioconductor
+### Create mamba environment with R and Bioconductor
 
 ```
 mamba env create --name rhds
