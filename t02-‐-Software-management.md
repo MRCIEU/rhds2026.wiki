@@ -57,7 +57,7 @@ Using this approach to install packages is reproducible, but it is not isolated 
 
 Conda and Mamba are widely used package management systems. Mamba is almost identical to Conda, but slightly faster, so we'll be using Mamba in this course.
 
-Recently, official support for R and R packages has been discontinued by Conda's main channel, but the community maintained channel `conda-forge` will continue to include R and R packages. It is possible to use `conda-forge` to install R packages, but as this is community maintained it's less guaranteed that it will be stable and persist into the future. Therefore we're suggesting a hybrid approach here:
+Recently, official support for R and R packages has been discontinued by Conda's main channel, but the community maintained channel `conda-forge` will continue to include R and R packages. It is possible to use `conda-forge` to install R packages, but as this is community maintained it's less guaranteed that it will be stable and persist into the future. Therefore we'll be using a hybrid approach here:
 
 - Use Mamba to install R into your environment
 - Use Posit Package Manager to install R packages into that environment and therefore control the versioning.
