@@ -10,6 +10,8 @@ In this session we will:
 
 Optional: Migrate the `scripts/clean-clinical.r` file to quarto document `scripts/clean-clinical.qmd`
 
+Video walkthrough: https://mediasite.bris.ac.uk/Mediasite/Play/008f337fc6d9418b8feb956521945e3d1d
+
 ## Setting up Quarto in VSCode
 
 **Working in a VS Code window from within your git repository:**
