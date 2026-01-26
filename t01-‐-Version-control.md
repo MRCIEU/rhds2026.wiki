@@ -17,16 +17,16 @@ In this session we will
 > [!NOTE]
 > You can skip this section if you successfully worked through the 
 > [pre-course requirements](https://github.com/MRCIEU/rhds2026/wiki/Pre%E2%80%90course-requirements) and generated SSH key pairs.
-
-Make sure you have your **public** key available e.g. `<keyname>.pub`. It will look a bit like this: 
-
-```
-ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC7VkNqI32eopUYDWZVx... <email address>
-```
-
-In the 'Settings' section of your GitHub account, go to 'SSH and GPG keys', and add your public key.
-
-To test that you are able to authenticate from `rhds-server`, type this command:
+> 
+> Make sure you have your **public** key available e.g. `<keyname>.pub`. It will look a bit like this: 
+> 
+> ```
+> ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC7VkNqI32eopUYDWZVx... <email address>
+> ```
+> 
+> In the 'Settings' section of your GitHub account, go to 'SSH and GPG keys', and add your public key.
+> 
+> To test that you are able to authenticate from `rhds-server`, type this command:
 
 ## Setting up SSH authentication from `rhds-server`
 
