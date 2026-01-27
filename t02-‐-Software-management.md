@@ -101,13 +101,20 @@ mamba config --set channel_priority strict
 
 ### Create mamba environment with R and Bioconductor
 
+Which versions of R are available on conda-forge?
 ```
 mamba search r-base
+```
 
+Create the environment, activate it and install our chosen version of R:
+```
 mamba env create --name rhds
 mamba activate rhds
 mamba install r-base=4.5.2
+```
 
+Check that mamba has installed R in the current environment:
+```
 mamba list
 ```
 
