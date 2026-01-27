@@ -69,7 +69,7 @@ We're going to be doing the majority of this course on a remote server which we'
     Open the command palette (`cmd + shift + p`) and select "Remote-SSH: Open SSH Configuration file..."
 
     - `/Users/<your local username>/.ssh/config` for Mac
-    - `C:\Users\<your local username\.ssh\config` for Windows
+    - `C:\Users\<your local username>\.ssh\config` for Windows
 
     Now add this to your file:
 
