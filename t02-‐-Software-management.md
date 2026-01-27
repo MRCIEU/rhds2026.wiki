@@ -92,12 +92,23 @@ You will now see that `(base)` appears at the start of your command prompt, indi
 mamba --version
 ```
 
+The packages mamba supports are available from different channels. I tend to configure mamba by adding the community-maintained conda-forge as a source for packages, since it has the latest versions of R:
+
+```
+mamba config --add channels conda-forge
+mamba config --set channel_priority strict
+```
+
 ### Create mamba environment with R and Bioconductor
 
 ```
+mamba search r-base
+
 mamba env create --name rhds
 mamba activate rhds
-mamba install -c conda-forge r-base=4.5.2
+mamba install r-base=4.5.2
+
+mamba list
 ```
 
 Now you have a version of R installed which is within your environment and separate from the base environment. You can see this by typing
