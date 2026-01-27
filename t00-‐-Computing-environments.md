@@ -282,7 +282,7 @@ Though VSCode is technically a text editor, it starts to behave more like an IDE
 In the `example-project` VSCode remote window, do the following:
 
 1. Install the R extension for VSCode.
-2. From the command palette, start R by selecting "R: Create R Terminal"
+2. From the command palette (`cmd + shift + p`), start R by selecting "R: Create R Terminal"
 2. Install this R package in R: `install.packages("languageserver")`
 2. Create a file in our `example-project` - e.g. `code example.R`
 3. Create a function in the file, e.g. 
