@@ -95,8 +95,8 @@ mamba --version
 The packages mamba supports are available from different channels. I tend to configure mamba by adding the community-maintained conda-forge as a source for packages, since it has the latest versions of R:
 
 ```
-mamba config --add channels conda-forge
-mamba config --set channel_priority strict
+conda config --add channels conda-forge
+conda config --set channel_priority strict
 ```
 
 ### Create mamba environment with R and Bioconductor
