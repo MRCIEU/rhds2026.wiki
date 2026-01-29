@@ -52,6 +52,11 @@ This will also work if you select part of a line or multiple lines and press the
 
 ## SSH
 
+You will need to identify your username, the server name you will be using, and your password for this session and for the rest of the course.
+
+- Username and server: https://www.ole.bris.ac.uk/ultra/organizations/_267619_1/outline/edit/document/_10109626_1?courseId=_267619_1&view=content&state=view
+- Password: See the message sent to you via blackboard (also should have appeared in your email). If you didn't receive it just let a course instructor know!
+
 **A video walkthrough of this section is available here:** 
 * https://mediasite.bris.ac.uk/Mediasite/Play/ebc094feb5184deda053eb3cd857eab31d (Mac)
 * https://mediasite.bris.ac.uk/Mediasite/Play/e3280f27a4ab4961b6db8eaf5701e37b1d (Windows)
