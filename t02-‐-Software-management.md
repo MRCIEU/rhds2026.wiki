@@ -191,21 +191,12 @@ Make sure to include this information in your README documentation!
 
 ### Initial setup
 
-1. Open a remote VSCode window. It should automatically load R because we added it to our `~/.bashrc` file, however if R is not available run this command or add it to `~/.bashrc`
-
+1. Open a remote VSCode window and start R.
 2. In R, install the `renv` R package using `install.packages("renv")`
-3. Initialise the `renv` environment using `renv::init(bioconductor="3.20")` 
+3. Initialise the `renv` environment using `renv::init(bioconductor="3.22")` 
    (*Here we've optionally specified the most recent bioconductor version in case we later want to install bioconductor packages*)
-4. As instructed, restart R and then install the required packages using `renv::install()` 
-   (*This will take about 5 minutes*)
-5. Record these package versions in your lockfile using `renv::snapshot()`
-6. Note that it creates `.Rprofile` and `renv.lock` files and a `renv/` directory. The `renv/` directory contains a lot of very large library files, so we don't want to accidentally add these to our github repository. Handily, renv automatically creates a `renv/.gitignore` file, so we should add that to our github repository alonside the other relevant files e.g.
-
-    ```
-    git add renv.lock .Rprofile renv/.gitignore renv/*
-    git commit -m "added renv configuration"
-    git push
-    ```
+4. As instructed, restart R and then install the required packages using `renv::install()` or `install.packages()` 
+5. Make sure the packages you've installed are referenced in the project's code, then record these package versions in your lockfile using `renv::snapshot()`
 
 ### Documenting the use of `renv`
 
@@ -220,11 +211,7 @@ To install the relevant packages use renv.
 2. Install the relevant packages using `renv::restore()`
 ```
 
-Commit and push your changes to github.
+Stage, commit and push your changes to github.
 
-### Adding more packages over the course of the project
-
-If you ever require additional packages for this project, install them, and then repeat steps 5-7 above to make sure that those requirements are recorded.
-<i>Note that the new packages will need to appear in your code for renv to notice the additions</i>, e.g. by having `library(new_package)` in one of your files.
 
 
