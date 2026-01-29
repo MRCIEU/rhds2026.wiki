@@ -70,8 +70,8 @@ After that is complete, `xcode-select -p` should return something that looks lik
    - It will ask you for a passphrase, this can be empty so just press `enter` twice
 
 4. You have now created an SSH key pair. This is two files, a 
-   - **public** key e.g. `/c/Users/yourname/.ssh/id_ed25519.pub`
-   - **private** key e.g. `/c/Users/yourname/.ssh/id_ed25519`
+   - **public** key e.g. `~/.ssh/id_ed25519.pub`
+   - **private** key e.g. `~/.ssh/id_ed25519`
 
    You should not share the private key with others, it is like a password. You can share the public key, this is used to encode messages being sent to you. When you receive those messages, only your private key can decode them.
 
@@ -81,7 +81,7 @@ After that is complete, `xcode-select -p` should return something that looks lik
 
    ```
    eval $(ssh-agent)
-   ssh-add /c/Users/yourname/.ssh/id_ed25519
+   ssh-add ~/.ssh/id_ed25519
    ```
 
    (Though of course replace the path to be correct for your computer). 
