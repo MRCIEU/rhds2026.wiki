@@ -10,7 +10,7 @@ This will involve a few relatively simple steps:
 * Using conda/mamba to install R
 * Using Posit package manager to install R packages
 
-** Video walkthrough here: https://mediasite.bris.ac.uk/Mediasite/Play/6ad0822e5a9241d38a605caa4147684c1d **
+**Video walkthrough here: https://mediasite.bris.ac.uk/Mediasite/Play/6ad0822e5a9241d38a605caa4147684c1d**
 
 ## R packages
 
