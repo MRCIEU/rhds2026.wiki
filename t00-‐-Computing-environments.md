@@ -54,7 +54,7 @@ This will also work if you select part of a line or multiple lines and press the
 
 **A video walkthrough of this section is available here:** 
 * https://mediasite.bris.ac.uk/Mediasite/Play/ebc094feb5184deda053eb3cd857eab31d (Mac)
-* https://mediasite.bris.ac.uk/Mediasite/Play/deda053eb3cd857eab31debc094feebc09 (Windows)
+* https://mediasite.bris.ac.uk/Mediasite/Play/e3280f27a4ab4961b6db8eaf5701e37b1d (Windows)
 
 We're going to be doing the majority of this course on a remote server which we'll call `rhds-server` going forwards, so we need to get comfortable with coding in that environment.
 
