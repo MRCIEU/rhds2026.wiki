@@ -138,14 +138,19 @@ Now we can run `check()` again - hopefully you have no errors, warnings or notes
 
 Commit and push your changes!
 
+## Update the version
+
+1. In the `DESCRIPTION` file change the version to `0.1.0`. Now commit that version and push.
+2. Create a "tag" for that version, i.e. label your git commit with the version number: `git tag v0.1.0; git push origin v0.1.0`
+
 ## Installing the R package in our project
 
 Now we can update our `install.r` script to install our new package. Navigate back to the **project** window and 
 
-1. Run `remotes::install_github("mrcieu/rhds.rpackage@e31fe7e")` in R
+1. Run `remotes::install_github("<your_username>/rhds.rpackage@v0.1.0")` in R
 2. Add this line to the `install.r` script
 
-Though note that your username and hash will be different.
+Though note that your username will be different.
 
 Now we can update our project to use our new package `rhds.rpackage` and delete the function definitions from the project.
 
