@@ -104,7 +104,7 @@ devtools::document()
 Notice that it creates a new folder called `man/` that has a file for each function - this means you can now get help for the functions using
 
 ```r
-?extract.particpant
+?extract.participant
 ```
 
 ## Validate the package
