@@ -1,5 +1,7 @@
 Goal: https://github.com/MRCIEU/rhds2026/tree/t7 and https://github.com/MRCIEU/rhds.rpackage
 
+Video walkthrough: https://mediasite.bris.ac.uk/Mediasite/Play/df27ce571415433899afadbf47105eb91d
+
 In this session we will 
 
 - take the functions defined in the pipeline so far
