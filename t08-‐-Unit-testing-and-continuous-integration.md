@@ -1,5 +1,7 @@
 Goal: https://github.com/MRCIEU/rhds.rpackage
 
+Video walkthrough: https://mediasite.bris.ac.uk/Mediasite/Play/56aea4190bd74af5a8307c16472d47101d
+
 In this session we will
 
 - Integrate unit testing into the R package
