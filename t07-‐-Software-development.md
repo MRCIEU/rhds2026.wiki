@@ -93,7 +93,7 @@ extract.participant <- function(id) {
 
 Do this for all the functions you've included. Now we can generate the documentation automatically in R using:
 
-```
+```r
 devtools::document()
 ```
 
