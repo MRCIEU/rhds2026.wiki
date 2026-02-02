@@ -7,6 +7,9 @@ In this session, we will create a snakemake pipeline.
 - Execute the Snakefile within a mamba environment
 - Execute Snakefile commands within a container
 
+**A video walkthrough of this section is available here:**
+https://mediasite.bris.ac.uk/Mediasite/Play/5355400dd5504913b1576474683cead71d
+
 ## Install snakemake and dotenv
 
 Ensure that the `rhds` mamba environment has been activated:
