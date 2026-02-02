@@ -9,6 +9,13 @@ In this session, we will create a snakemake pipeline.
 
 ## Install snakemake and dotenv
 
+Ensure that the `rhds` mamba environment has been activated:
+```
+mamba activate rhds
+```
+
+Install snakemake and dotenv
+
 ```
 mamba install bioconda::snakemake
 mamba install conda-forge::python-dotenv
