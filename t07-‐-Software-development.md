@@ -126,9 +126,9 @@ use_mit_license()
 
 This creates LICENSE files for the package.
 
-Now replace `untar` with `utils::untar` in the `R/functions.r` file.
+Now replace `untar` with `utils::untar` in the `R/functions.r` file (there are 2 instances across the 4 functions); and you will need to namespace qualify the other function call from the utils package, i.e., amend `write.table` to `utils::write.table`.
 
-Now we can run `check()` again - hopefully you have no errors, warnings or notes remaining.
+Now we can run `devtools::check()` again - hopefully you have no errors, warnings or notes remaining.
 
 Commit and push your changes!
 
