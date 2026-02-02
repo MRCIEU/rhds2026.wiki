@@ -19,16 +19,14 @@ extract.participant <- function(id) {
 }
 ```
 
-Use the devtools library to use the `testthat` unit testing package in R 
-
-First install testthat:
+The testthat package should have been installed when you installed devtools - if for some reason you don't have it (check with `library(testthat)`) you can install it with
 
 ```r
 options(repos = c(CRAN = sprintf("https://packagemanager.posit.co/cran/2025-12-07/bin/linux/noble-%s/%s", R.version["arch"], substr(getRversion(), 1, 3))))
 install.packages("testthat")
 ```
 
-Then in the **package** directory run to setup the framework of files for testthat within the package:
+Then in the **package** directory run the following to setup the framework of files for testthat within the package:
 
 ```r
 library(devtools)
