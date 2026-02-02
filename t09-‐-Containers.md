@@ -10,7 +10,7 @@ In this session, we will:
 **Video walkthrough:**
 
 - either open the attached webm file for the session on blackboard
-- or use https://mediasite.bris.ac.uk/Mediasite/MyMediasite/presentations/423ba347aa4140f28d606225a65dd8651d
+- or use https://mediasite.bris.ac.uk/Mediasite/Play/423ba347aa4140f28d606225a65dd8651d
 
 ## 1. Define a container image
 
