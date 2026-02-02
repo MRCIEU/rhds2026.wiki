@@ -126,14 +126,7 @@ use_mit_license()
 
 This creates LICENSE files for the package.
 
-Add a line to `DESCRIPTION` file under the `Description` line:
-
-```
-Import:
-  utils
-```
-
-And now replace `untar` with `utils::untar` in the `R/functions.r` file.
+Now replace `untar` with `utils::untar` in the `R/functions.r` file.
 
 Now we can run `check()` again - hopefully you have no errors, warnings or notes remaining.
 
