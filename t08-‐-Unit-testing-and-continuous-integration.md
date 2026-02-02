@@ -7,7 +7,6 @@ In this session we will
 - Integrate unit testing into the R package
 - Automate R package checks every time you push to GitHub
 
-
 ## Unit testing
 
 Unit testing is a fundamental part of software engineering, and increasingly common in scientific code repositories. It involves writing tests with expected outcomes, and then checking that the code execution results in those expected outcomes.
@@ -20,18 +19,25 @@ extract.participant <- function(id) {
 }
 ```
 
-Use the devtools library to use the `testthat` unit testing system in R (in the **package** directory:
+Use the devtools library to use the `testthat` unit testing package in R 
+
+First install testthat:
+
+```r
+options(repos = c(CRAN = sprintf("https://packagemanager.posit.co/cran/2025-12-07/bin/linux/noble-%s/%s", R.version["arch"], substr(getRversion(), 1, 3))))
+install.packages("testthat")
+```
+
+Then in the **package** directory run to setup the framework of files for testthat within the package:
 
 ```r
 library(devtools)
 use_testthat()
 ```
 
-This creates a new folder called `tests/testthat`, create a new file in there called `test_extract.r` and add some tests for the function, for example:
+This creates a new folder called `tests/testthat`, a new testthat control file `tests/testthat.R`, and creates a new file in there called `test_extract.r` and add some tests for the function, for example:
 
 ```r
-library(testthat)
-
 test_that("extract.participant extracts participant ID correctly", {
   # Test basic TCGA ID format
   expect_equal(extract.participant("TCGA-AB-1234-01A"), "1234")
@@ -53,11 +59,10 @@ test_that("extract.participant extracts participant ID correctly", {
 In R you should now be able to run those tests, for example:
 
 ```r
-library(devtools)
-test()
+devtools::test()
 ```
 
-Now whenever you run `check()` it will also run the tests to check that everything is passing.
+Now whenever you run `devtools::check()` it will also run the tests to check that everything is passing.
 
 ## Continuous integration
 
@@ -66,7 +71,7 @@ An advantage of hosting your code on GitHub is that the platform has a number of
 To setup automated package checking:
 
 ```r
-use_github_action("check-standard")
+usethis::use_github_action("check-standard")
 ```
 
 This has
