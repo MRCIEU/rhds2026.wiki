@@ -7,7 +7,12 @@ In this session, we will:
 3. Try running a command within a container
 4. Provide instructions for running scripts within containers
 
-## 1. Define a container image 
+**Video walkthrough:**
+
+- either open the attached webm file for the session on blackboard
+- or use https://mediasite.bris.ac.uk/Mediasite/MyMediasite/presentations/423ba347aa4140f28d606225a65dd8651d
+
+## 1. Define a container image
 
 Create an image definition file `rhds-tcga-r.def` and add it to your respository, e.g.
 
