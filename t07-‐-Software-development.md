@@ -12,7 +12,12 @@ In this session we will
 
 ## Initialise the R package
 
-We'll use the devtools R package to develop our package. It takes a few minutes to install so to save time it's already installed for you, but you could install it using `install.packages("devtools")`.
+We'll use the devtools R package to develop our package. It takes a few minutes to install so to save time it's already installed for you, but you could install it by running the following in R:
+
+```r
+options(repos = c(CRAN = sprintf("https://packagemanager.posit.co/cran/2025-12-07/bin/linux/noble-%s/%s", R.version["arch"], substr(getRversion(), 1, 3))))
+install.packages("devtools")
+```
 
 Create a new package :
 
