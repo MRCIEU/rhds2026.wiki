@@ -116,7 +116,7 @@ We can check that the R package adheres to strict R standards by running
 devtools::check()
 ```
 
-It will give you a list of things to resolve, e.g. creating a license, and including the `utils` package.
+It will give you a list of things to resolve, e.g. creating a license, and how the functions from the `utils` package are declared.
 
 Run
 
