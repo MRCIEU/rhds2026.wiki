@@ -148,3 +148,22 @@ apptainer run \
 > [!NOTE]
 > Once outputs have been regenerated successfully, **don't forget to push
 > the new file `rhds-tcga-r.def` and `README.md` to GitHub.**
+
+## Troubleshooting
+
+### `ERROR : Failed to create mount namespace`
+
+This might happen if you installed `apptainer` in your mamba environment. You can run:
+
+```
+mamba uninstall apptainer
+apptainer --version
+```
+
+It should say you are at version 1.4.5
+
+### `FATAL:   While performing build: unable to copy files from host to container fs`
+
+You may be running in the wrong directory. Make sure your `rhds-tcga-r.def` file is in the project root directory (e.g. not the `scripts` directory), and that you are running from within the root directory
+
+
