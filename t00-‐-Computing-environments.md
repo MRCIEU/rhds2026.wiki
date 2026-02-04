@@ -149,6 +149,8 @@ We're going to be doing the majority of this course on a remote server which we'
 
 #### Setting up your SSH-agent (Windows)
 
+[(skip to Mac instructions below)](#setting-up-your-ssh-agent-mac)
+
 **On Windows**, VSCode will need to get the **Windows** ssh-agent to hold your keys
 and automatically pass them when requesting an SSH connection. 
 To do this, complete the following steps:
