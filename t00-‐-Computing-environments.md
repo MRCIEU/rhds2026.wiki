@@ -218,7 +218,7 @@ This time you might be prompted for a password for the ssh key, but you only nee
 
 ## Storage
 
-There are two main storage areas on `rhds-server
+There are two main storage areas on `rhds-server`
 
 - `${HOME}` - this is your home directory. It is not backed up. You'll do your work here. It's full path is `/users/home/<username>`
 - `/data/<username>` - this is an S3 bucket which you can use as a backup location for data / results
